@@ -5,7 +5,7 @@ import {
   parseAmount, parseDigits, parseYesNo,
 } from './hindi';
 import {
-  FALLBACK_BANKS, classifyComplaint, dateHi, parseBank, parseDate, parseName, parsePlace, relativeDayHi, toISODate,
+  FALLBACK_BANKS, classifyComplaint, dateEn, dateHi, parseBank, parseDate, parseName, parsePlace, relativeDayHi, toISODate,
 } from './words';
 import { buildLetter, type LetterUnit } from './letter';
 import { caseTimeline } from './timeline';
@@ -159,7 +159,7 @@ export class Machine {
         return { hi: 'पैसा किस दिन कटा?', en: 'On which day was the money taken?' };
       case 'debitDate_confirm': {
         const rel = relativeDayHi(d.debitDate!, this.now());
-        return { hi: `${dateHi(d.debitDate!)}${rel ? ', ' + rel : ''}। सही है?`, en: `${d.debitDate}. Is that right?` };
+        return { hi: `${dateHi(d.debitDate!)}${rel ? ', ' + rel : ''}। सही है?`, en: `${dateEn(d.debitDate!)}. Is that right?` };
       }
       case 'amount':
         if (this.s.attempts >= 2) return { hi: 'रकम एक-एक अंक बोलिए, जैसे आठ, शून्य, शून्य, शून्य।', en: 'Say the amount digit by digit, like 8, 0, 0, 0.' };
@@ -513,7 +513,7 @@ export class Machine {
     } else {
       say.push({
         hi: `बैंक को ${dateHi(t.creditDue)} तक पैसा लौटाना चाहिए। तीस दिन में हल न हो, तो RBI लोकपाल के पास जाइए।`,
-        en: `The bank should credit the money within 10 working days, by ${t.creditDue}. If it is not resolved in 30 days, go to the RBI Ombudsman.`,
+        en: `The bank should credit the money within 10 working days, by ${dateEn(t.creditDue)}. If it is not resolved in 30 days, go to the RBI Ombudsman.`,
       });
     }
     say.push({

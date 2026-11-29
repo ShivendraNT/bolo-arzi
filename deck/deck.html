@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bolo Arzi · Pitch deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, "Noto Sans Devanagari", sans-serif; color: #1d2a24; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .hi { font-family: "Noto Sans Devanagari", Inter, sans-serif; }
+  section { width: 1280px; height: 720px; padding: 56px 72px; position: relative; overflow: hidden; page-break-after: always; background: #fbf7ef; }
+  section:last-child { page-break-after: auto; }
+  .k { font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #e8890c; margin: 0 0 10px; }
+  h1 { font-size: 64px; line-height: 1.05; margin: 0; font-weight: 800; }
+  h2 { font-size: 40px; line-height: 1.12; margin: 0 0 22px; font-weight: 800; max-width: 1100px; }
+  p, li { font-size: 21px; line-height: 1.45; }
+  ul { margin: 0; padding-left: 24px; } li { margin: 0 0 8px; }
+  .muted { color: #4b5a52; }
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 26px; font-size: 13px; color: #4b5a52; display: flex; justify-content: space-between; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: #fff; border: 1px solid #e3d9c6; border-radius: 16px; padding: 20px 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 22px; }
+  .card p, .card li { font-size: 18px; margin: 0; }
+  .big { font-size: 46px; font-weight: 800; color: #0f5132; line-height: 1; }
+  .stat p { font-size: 17px; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 16.5px; background: #fff; border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid #ece3d3; vertical-align: top; }
+  th { background: #0f5132; color: #fff; font-weight: 600; }
+  .title { background: #0f5132; color: #fff; }
+  .title .k { color: #ffd08a; }
+  .pill { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.14); font-size: 16px; margin-right: 8px; }
+  ol.steps { margin: 0; padding-left: 26px; } ol.steps li { font-size: 19px; margin-bottom: 7px; }
+  .quote { font-size: 28px; font-weight: 700; color: #0f5132; }
+  .src { font-size: 14px; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<section class="title">
+  <p class="k">India Runs on Voice · Round 2 · Civic services</p>
+  <h1><span class="hi">बोलो अर्ज़ी</span> · Bolo Arzi</h1>
+  <p style="font-size:34px;font-weight:700;margin:18px 0 8px">Say your problem. Hear your application before you sign.</p>
+  <p style="font-size:24px;max-width:1000px;opacity:.9">A voice-first service that turns a phone call in Hindi or Bhojpuri into the written dispute letter a bank demands after an unauthorised debit, then reads it back line by line so the customer knows exactly what she is signing.</p>
+  <p style="margin-top:36px"><span class="pill">Working prototype</span><span class="pill">Runs with docker compose up</span><span class="pill">No keys needed</span><span class="pill">80 unit + 2 browser tests</span></p>
+  <p style="position:absolute;bottom:40px;font-size:18px;opacity:.85">Team: Shivendra Narayan Tripathi (B.Tech IT, Cybersecurity, Delhi Technological University) and team</p>
+</section>
+
+<section>
+  <p class="k">1 · The problem</p>
+  <h2>"Application likh ke laao." Most bank fixes in India start with a written letter that millions of people cannot write, or read.</h2>
+  <div class="grid2">
+    <div>
+      <p><b>Sunita</b>, a Bhojpuri-speaking domestic worker in Delhi, wakes to an SMS: ₹8,000 debited. She made no payment.</p>
+      <ul>
+        <li>The branch wants a written application. She cannot write formal English or Hindi.</li>
+        <li>She loses a day's wages finding a typist, pays up to ₹150 a page, and puts her thumbprint on an English letter she cannot read.</li>
+        <li>Every lost day eats into the <b>3 working days</b> in which RBI rules can protect her from any loss.</li>
+      </ul>
+    </div>
+    <div class="grid2" style="gap:16px">
+      <div class="card stat"><div class="big">~89%</div><p>of Indians do not speak English (Census 2011)</p></div>
+      <div class="card stat"><div class="big">13 cr</div><p>Jan Dhan accounts were inoperative in July 2025, of 56 crore</p></div>
+      <div class="card stat"><div class="big">₹22,845 cr</div><p>lost to cyber crime in 2024; 22.68 lakh incidents</p></div>
+      <div class="card stat"><div class="big">7.84 lakh</div><p>of 9.11 lakh complaints at RBI's processing centre closed as non-maintainable or not complaints (FY25)</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Sources on the last page</span><span>Bolo Arzi</span></div>
+</section>
+
+<section>
+  <p class="k">2 · Why today's options fail her</p>
+  <h2>The help that exists either needs reading and typing, or stops short of the letter.</h2>
+  <table>
+    <tr><th style="width:24%">Option today</th><th style="width:38%">What it does</th><th>Why it fails Sunita</th></tr>
+    <tr><td>Typist outside the bank or tehsil</td><td>Writes the letter for a fee</td><td>Costs money and a day's wages; she signs what she cannot read; no reminders</td></tr>
+    <tr><td>Typed AI letter writers</td><td>Draft letters from typed bullet points</td><td>Assume she can type and read English to check the result</td></tr>
+    <tr><td>RBI helpline 14448</td><td>Guides callers</td><td>Cannot write or file the letter for her</td></tr>
+    <tr><td>Cyber helpline 1930</td><td>Registers the fraud with police</td><td>The bank still wants its own written dispute</td></tr>
+    <tr><td>Voice assistants (Indic voice Q&amp;A)</td><td>Answer questions, explain schemes</td><td>No legally useful letter, no read-back, no deadlines</td></tr>
+    <tr><td><b>Bolo Arzi</b></td><td><b>Speaks with her, writes the letter from a fixed template, reads it back in Hindi, tracks RBI deadlines</b></td><td><b>Works on any phone; she approves only what she heard</b></td></tr>
+  </table>
+  <div class="foot"><span>Bolo Arzi</span><span>2</span></div>
+</section>
+
+<section>
+  <p class="k">3 · The solution</p>
+  <h2>One phone call: speak, hear, approve, print.</h2>
+  <div class="grid2">
+    <ol class="steps">
+      <li><b>Missed call, free call-back.</b> No app, no menus, any phone. "We never ask for an OTP, PIN or money."</li>
+      <li><b>She explains in her own words</b>, Hindi or Bhojpuri, in any order: <span class="hi">"हमरा खाता से आठ हजार कट गइल"</span>.</li>
+      <li><b>Urgent steps first:</b> call 1930 and the bank. The reporting time is logged.</li>
+      <li><b>Only what the bank needs:</b> safety screening, name, bank, branch, last four account digits, date, amount. Every number is read back.</li>
+      <li><b>Letter from a fixed template</b>, citing the RBI circular of 6 July 2017.</li>
+      <li><b>Read-back in Hindi, line by line.</b> She corrects any line by voice: <span class="hi">"पइसा कल रात कटल, आज ना"</span>.</li>
+      <li><b>Only a bare "haan" approves.</b> A six-digit code prints it at any print shop or CSC. Her file tracks the 10-day, 30-day and 90-day deadlines.</li>
+    </ol>
+    <div class="card" style="align-self:start">
+      <h3>What makes it different</h3>
+      <ul>
+        <li><b>Read-back turns a thumbprint into informed consent.</b> Each letter is stamped "Read back in Hindi and approved by voice" with a voice seal (hash of the approved text) in a QR code.</li>
+        <li><b>The AI never writes the letter.</b> Templates are fixed and reviewable; every paragraph has a fixed Hindi twin.</li>
+        <li><b>Deadline-aware.</b> It acts inside RBI's 3-working-day window, then tracks credit, Ombudsman and final-decision dates.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Bolo Arzi</span><span>3</span></div>
+</section>
+
+<section>
+  <p class="k">4 · Why voice comes first</p>
+  <h2>Remove the keyboard and nothing is lost. Remove voice and she cannot use it at all.</h2>
+  <div class="grid3">
+    <div class="card"><h3>Access</h3><p>Literacy, script and English are the barriers, not intent. A missed call works on a basic phone with no data or app. Only about 27% of Indians aged 15–29 can send an email with an attachment (NSS survey).</p></div>
+    <div class="card"><h3>Speed in a panic</h3><p>People explain a fraud out of order. Voice lets her say it the way she would tell a person; the engine pulls out date, amount, bank and branch, and asks short follow-ups.</p></div>
+    <div class="card"><h3>Consent</h3><p>A chatbot or a form still needs reading. Only voice lets her check an English letter she cannot read: she hears each line in her language before she approves it.</p></div>
+  </div>
+  <p class="muted" style="margin-top:26px">India's own users already lean on voice: over 70% of 9.27 lakh calls to RBI's toll-free helpline in FY25 were in Hindi. A helpline can guide; it cannot write her letter or let her hear what she signs.</p>
+  <div class="foot"><span>Bolo Arzi</span><span>4</span></div>
+</section>
+
+<section>
+  <p class="k">5 · Who it is for, and how many</p>
+  <h2>Every adult who deals with a bank but cannot write the letter it asks for.</h2>
+  <div class="grid2">
+    <div>
+      <ul>
+        <li><b>Primary users:</b> bank customers who cannot write a formal English or Hindi letter: domestic and daily-wage workers, migrants, older people, women in households where someone else handles paperwork.</li>
+        <li><b>Beachhead:</b> Hindi- and Bhojpuri-speaking migrant workers in Delhi NCR, where Bolo Arzi was built and can be tested face to face.</li>
+        <li><b>Operators who spread it:</b> India's 5.01 lakh Common Services Centres (3.91 lakh at gram-panchayat level) and bank business correspondents, who already print and fill forms for a fee.</li>
+        <li><b>Who pays:</b> banks and government programmes, for whom a complete, on-time complaint is cheaper than a rejected one; CSR grants for the free citizen line.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>The size of the need</h3>
+      <ul>
+        <li>56 crore Jan Dhan accounts; 13 crore inoperative (July 2025). Reactivation needs fresh KYC and, at many branches, an application.</li>
+        <li>22.68 lakh cyber-crime incidents in 2024, with ₹22,845 crore lost.</li>
+        <li>13.34 lakh complaints to the RBI Ombudsman in FY25; most at the central processing centre were not maintainable.</li>
+        <li>About 9 in 10 Indians do not speak English.</li>
+      </ul>
+      <p class="muted" style="margin-top:10px;font-size:16px">We do not claim all of these people as users. They show that the written-letter barrier sits on top of the largest banking population in the world.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Bolo Arzi</span><span>5</span></div>
+</section>
+
+<section>
+  <p class="k">6 · What we built in Round 2</p>
+  <h2>A working, tested prototype that runs with one command.</h2>
+  <div class="grid2">
+    <ul>
+      <li><b>Conversation engine</b> as a pure state machine: every step, fallback and correction is unit-tested (80 tests).</li>
+      <li><b>On-device Hindi understanding:</b> number words 0–99, सौ / हज़ार / लाख, साढ़े / डेढ़ / ढाई, digit strings, आज / कल / परसों, month names, banks such as "स्टेट बैंक" → State Bank of India, Bhojpuri yes/no such as "ठीक बा".</li>
+      <li><b>Unclear speech ladder:</b> sorry and repeat, then yes/no questions, then "move to a quieter place" with progress saved and resumable.</li>
+      <li><b>Safety interrupts:</b> if she starts reading an OTP or PIN, it stops her, hides the transcript and never stores it.</li>
+      <li><b>Print-shop page</b> with A4 output, approval stamp and QR seal; <b>deadline timeline</b> from RBI rules.</li>
+    </ul>
+    <ul>
+      <li><b>Live mode:</b> real microphone through Chrome's Hindi recogniser, half-duplex so it never hears itself.</li>
+      <li><b>Sample call:</b> Sunita's full call with pre-recorded Hindi audio, so anyone can see the flow in any browser.</li>
+      <li><b>Optional AI fallback:</b> only rewrites an answer the rules missed, only if a key is set; otherwise "key not set".</li>
+      <li><b>Runs with <code>docker compose up</code></b> on port 3000 with no .env and no keys; zero-dependency Node server.</li>
+      <li><b>Browser tests</b> in real Chrome: full call to printed letter on desktop and mobile; live path with a simulated microphone, OTP redaction, microphone blocked, pause and resume.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Bolo Arzi</span><span>6</span></div>
+</section>
+
+<section>
+  <p class="k">7 · Safety and trust</p>
+  <h2>Built for people who are being targeted by fraud, so it must never become one.</h2>
+  <div class="grid2">
+    <ul>
+      <li>Never asks for an OTP, PIN, CVV, card number or money, and says so at the start of every call.</li>
+      <li>Interrupts and discards any OTP or PIN being read out. Keeps only the last four account digits. Keeps no audio.</li>
+      <li>In production it only answers calls she starts; it calls back only after her missed call. The number is published only through banks, CSCs and legal aid clinics.</li>
+      <li>"Delete everything" wipes her data. Never promises the money will return; it files correctly and on time, and the bank decides.</li>
+    </ul>
+    <ul>
+      <li><b>Letters come from fixed, reviewable templates.</b> The model never writes letter text, so a hallucination cannot reach a bank.</li>
+      <li>An <b>honest second template</b> if she did share an OTP: it asks the bank to block and investigate, instead of claiming zero liability.</li>
+      <li>Every approved letter carries the time of approval and a <b>voice seal</b>: a hash of the exact text she heard.</li>
+      <li>Built by a cybersecurity student: secrets are caught before any parsing or AI call, and never written to storage.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Bolo Arzi</span><span>7</span></div>
+</section>
+
+<section>
+  <p class="k">8 · What it depends on, and the risks</p>
+  <h2>Every outside service sits behind an interface we can swap.</h2>
+  <table>
+    <tr><th style="width:16%">Need</th><th style="width:25%">Prototype today</th><th style="width:27%">Production plan</th><th>If it gets costly or stops</th></tr>
+    <tr><td>Speech to text</td><td>Chrome Web Speech API (hi-IN), free, Chrome-only, needs network, no Bhojpuri model</td><td>Indic ASR on the phone call: Bhashini / VoicERA (government, open) or a commercial Indic ASR</td><td>Swap the SpeechAdapter; self-host open-source Indic ASR (AI4Bharat models); read-back catches errors</td></tr>
+    <tr><td>Text to speech</td><td>Browser Hindi voice; sample call pre-recorded with a system Hindi voice</td><td>Indic TTS from Bhashini or a commercial provider</td><td>All prompts are fixed sentences, so they can be pre-recorded once and cached</td></tr>
+    <tr><td>Phone line</td><td>Simulated in the browser</td><td>Missed-call and call-back number from an Indian telephony provider</td><td>Per-minute telephony is the main variable cost; banks, CSR or CSC fees sponsor it. Fallback: WhatsApp voice notes</td></tr>
+    <tr><td>Language model</td><td>Optional; any OpenAI-compatible API, off by default</td><td>Small Indic model, only for answers the rules miss</td><td>Turn it off: rules and templates still produce every letter</td></tr>
+    <tr><td>Printing</td><td>Print page on the same device</td><td>Code looked up on our server by CSCs and print shops</td><td>Any printer; PDF on WhatsApp</td></tr>
+    <tr><td>Rules</td><td>RBI circular of 6 July 2017; RBI Ombudsman scheme</td><td>Versioned templates with legal review</td><td>Template update; no code change</td></tr>
+  </table>
+  <div class="foot"><span>Bolo Arzi</span><span>8</span></div>
+</section>
+
+<section>
+  <p class="k">9 · Other risks and our answers</p>
+  <h2>What could slow adoption, and what we do about it.</h2>
+  <div class="grid2">
+    <div class="card"><h3>Speech errors in Bhojpuri and dialects</h3><p>Launch in Hindi first. Confirm every number by read-back, fall back to yes/no questions, and adapt with open Bhojpuri speech datasets.</p></div>
+    <div class="card"><h3>Scammers copying the service</h3><p>Never asks for secrets and says so every call; answers only calls she starts; number spread only through trusted channels.</p></div>
+    <div class="card"><h3>Banks refusing the letter</h3><p>Standard dispute format, cites the RBI circular, signed or thumb-printed like any typed letter. Pilot with one public-sector bank and one regional rural bank.</p></div>
+    <div class="card"><h3>False hope</h3><p>Promises no outcome. Its job is a correct, complete, on-time letter and a clear list of next deadlines.</p></div>
+  </div>
+  <div class="foot"><span>Bolo Arzi</span><span>9</span></div>
+</section>
+
+<section>
+  <p class="k">10 · Launch plan</p>
+  <h2>Start where the typists sit: CSCs and bank counters.</h2>
+  <div class="grid3">
+    <div class="card"><h3>Pilot (first 3 months)</h3><ul><li>3–5 CSCs and print shops in Delhi neighbourhoods with many Bhojpuri-speaking migrant workers</li><li>One legal aid clinic</li><li>Measure: letters accepted on the first bank visit; disputes filed within 3 working days</li></ul></div>
+    <div class="card"><h3>Grow (months 4–12)</h3><ul><li>Missed-call number on CSC and bank-correspondent posters</li><li>Partner with one bank's grievance cell to accept the voice seal</li><li>Add dormant-account and KYC letters</li></ul></div>
+    <div class="card"><h3>Scale</h3><ul><li>More languages: Magahi, Maithili, Awadhi via Bhashini</li><li>More letter types: ration card, police complaint, school certificate</li><li>State programmes and CSR for the free line</li></ul></div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+    <div class="card"><h3>Business model</h3><p>Free for citizens. Revenue from banks (complete complaints cost less to handle), per-letter fees through CSCs (operators already earn per print), and CSR or government programmes.</p></div>
+    <div class="card"><h3>How we will measure success</h3><p>Share of disputes filed within 3 working days; share of letters accepted on the first visit; minutes from problem to printed letter; number of people who approved a letter they could not have read.</p></div>
+  </div>
+  <div class="foot"><span>Bolo Arzi</span><span>10</span></div>
+</section>
+
+<section>
+  <p class="k">11 · Next, for Round 3</p>
+  <h2>From a browser prototype to a real phone number.</h2>
+  <ul>
+    <li>Put the same engine behind a real missed-call and call-back line, with Indic speech recognition on phone audio.</li>
+    <li>Server-side print codes, so any CSC can print from any device.</li>
+    <li>Field test with real callers at a CSC; publish error rates for Hindi and Bhojpuri numbers, dates and names.</li>
+    <li>Second letter type: dormant account reactivation and KYC update.</li>
+  </ul>
+  <p class="quote" style="margin-top:34px">Unauthorised debits are the start. The same speak, hear and approve pattern fits every arzi India still demands.</p>
+  <div class="foot"><span>Bolo Arzi</span><span>11</span></div>
+</section>
+
+<section>
+  <p class="k">Sources</p>
+  <div class="src">
+    <p class="src">Census of India 2011, English as first, second or third language: 10.6% (as cited by the India Runs on Voice hackathon page).</p>
+    <p class="src">Lok Sabha reply, Ministry of Finance: 13.04 crore of 56.04 crore PM Jan Dhan accounts inoperative as of 31 July 2025 (Business Standard / PTI, 18 Aug 2025).</p>
+    <p class="src">Lok Sabha reply, Ministry of Home Affairs: 22.68 lakh cyber-crime incidents and ₹22,845.73 crore lost in 2024 (Morung Express / IANS, 2 Dec 2025).</p>
+    <p class="src">RBI, Annual Report of the Ombudsman Scheme 2024-25: 13.34 lakh complaints; CRPC handled 9.11 lakh and closed 7.84 lakh as non-maintainable or non-complaints; over 70% of 9.27 lakh toll-free calls in Hindi (The Tribune, 1 Dec 2025).</p>
+    <p class="src">RBI circular, Customer Protection: Limiting Liability of Customers in Unauthorised Electronic Banking Transactions, 6 July 2017 (RBI/2017-18/15): zero liability for third-party breaches reported within 3 working days; credit within 10 working days; resolution within 90 days.</p>
+    <p class="src">Ministry of Electronics and IT (PIB): 5.01 lakh Common Services Centres, 3.91 lakh at gram-panchayat level, May 2026.</p>
+    <p class="src">NSS Multiple Indicator Survey 2020-21: about 27% of people aged 15–29 can send an email with an attachment (ThePrint).</p>
+    <p class="src">The Tribune, Amritsar, 19 Apr 2023: application writers outside the tehsil charging up to ₹150 for a one-page application.</p>
+    <p class="src">MeitY / BHASHINI: VoicERA open-source voice AI stack, Aug 2026 (Open Source For You).</p>
+    <p class="src" style="margin-top:18px"><b>Prototype:</b> public GitHub repository with README, tests and docker-compose.yml. Sample call audio uses a synthetic Hindi voice; Sunita is an illustrative user.</p>
+  </div>
+</section>
+
+</body>
+</html>

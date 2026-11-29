@@ -7,3 +7,5 @@ demo/*.mp4
 demo/frames
 *.log
 e2e/shots
+deck/pages
+deck/montage.png
