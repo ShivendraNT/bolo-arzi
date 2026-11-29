@@ -6,3 +6,4 @@ demo/*.webm
 demo/*.mp4
 demo/frames
 *.log
+e2e/shots
