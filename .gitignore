@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+demo/out
+demo/*.webm
+demo/*.mp4
+demo/frames
+*.log
