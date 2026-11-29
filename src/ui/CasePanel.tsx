@@ -64,7 +64,7 @@ export function TimelineCard({ m }: { m: Machine }) {
           </li>
         ))}
       </ol>
-      <p className="mt-2 text-xs text-ink-2">Sundays are skipped as non-working days. Bolo Arzi promises no outcome; the bank decides.</p>
+      <p className="mt-2 text-xs text-ink-2">Working days skip Sundays and 2nd/4th Saturdays. Bolo Arzi promises no outcome; the bank decides.</p>
     </section>
   );
 }

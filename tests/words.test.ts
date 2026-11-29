@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { classifyComplaint, parseBank, parseDate, parseName, parsePlace, transliterate } from '../src/engine/words';
-import { addWorkingDays, caseTimeline } from '../src/engine/timeline';
+import { addWorkingDays, caseTimeline, isBankHoliday } from '../src/engine/timeline';
 
 const NOW = new Date(2026, 10, 29, 9, 12); // Sunday 29 Nov 2026
 
@@ -61,6 +61,13 @@ describe('complaint', () => {
 });
 
 describe('timeline', () => {
+  it('2nd and 4th Saturdays are bank holidays', () => {
+    expect(isBankHoliday(new Date(2026, 10, 14))).toBe(true); // 2nd Sat
+    expect(isBankHoliday(new Date(2026, 10, 28))).toBe(true); // 4th Sat
+    expect(isBankHoliday(new Date(2026, 11, 5))).toBe(false); // 1st Sat
+    // Fri 13 Nov + 1 working day skips Sat 14 (2nd) and Sun 15 -> Mon 16
+    expect(addWorkingDays(new Date(2026, 10, 13), 1).getDate()).toBe(16);
+  });
   it('skips Sundays', () => {
     // Sat 28 Nov + 3 working days = Mon 30, Tue 1, Wed 2 Dec
     expect(addWorkingDays(new Date(2026, 10, 28), 3).getDate()).toBe(2);

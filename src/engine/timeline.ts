@@ -1,16 +1,23 @@
 // Deadlines from the RBI rules the letter relies on.
 // 3 working days to report (zero liability), 10 working days for the bank to
 // credit the money, 30 days before the RBI Ombudsman, 90 days for a final decision.
-// Prototype rule: Sundays are not working days.
+// Bank working days skip Sundays and the 2nd and 4th Saturdays (public holidays are not modelled).
 import { fromISODate, toISODate } from './words';
 import type { CaseData } from './types';
+
+export function isBankHoliday(d: Date): boolean {
+  if (d.getDay() === 0) return true;
+  if (d.getDay() !== 6) return false;
+  const nth = Math.ceil(d.getDate() / 7);
+  return nth === 2 || nth === 4;
+}
 
 export function addWorkingDays(start: Date, n: number): Date {
   const d = new Date(start.getFullYear(), start.getMonth(), start.getDate());
   let left = n;
   while (left > 0) {
     d.setDate(d.getDate() + 1);
-    if (d.getDay() !== 0) left--;
+    if (!isBankHoliday(d)) left--;
   }
   return d;
 }

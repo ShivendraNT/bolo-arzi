@@ -84,7 +84,7 @@ python3 e2e/test_live_mock.py         # real Chrome, simulated microphone: live 
 - The real service is a missed call and call-back on any phone. Here, the call is simulated in the browser.
 - Letters are stored on the device, so the print page works on the same device. In production the code would be looked up on a server.
 - The sample call's audio uses a synthetic Hindi voice. Sunita's voice is simulated, and is labelled so in the app.
-- The working-day rule skips Sundays only (not bank holidays or 2nd/4th Saturdays).
+- Working days skip Sundays and 2nd/4th Saturdays, but not public or state bank holidays.
 - Built for one letter type: unauthorised debits. The same speak → hear → approve pattern extends to dormant accounts, KYC updates and other arzis.
 
 ## Built with
