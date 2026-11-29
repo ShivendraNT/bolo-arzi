@@ -23,7 +23,7 @@
   .card { background: #fff; border: 1px solid #e3d9c6; border-radius: 16px; padding: 20px 22px; }
   .card h3 { margin: 0 0 6px; font-size: 22px; }
   .card p, .card li { font-size: 18px; margin: 0; }
-  .big { font-size: 46px; font-weight: 800; color: #0f5132; line-height: 1; }
+  .big { font-size: 34px; font-weight: 800; color: #0f5132; line-height: 1.1; display: block; margin-bottom: 6px; }
   .stat p { font-size: 17px; margin-top: 8px; }
   table { width: 100%; border-collapse: collapse; font-size: 16.5px; background: #fff; border-radius: 12px; overflow: hidden; }
   th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid #ece3d3; vertical-align: top; }
@@ -43,7 +43,7 @@
   <h1><span class="hi">बोलो अर्ज़ी</span> · Bolo Arzi</h1>
   <p style="font-size:34px;font-weight:700;margin:18px 0 8px">Say your problem. Hear your application before you sign.</p>
   <p style="font-size:24px;max-width:1000px;opacity:.9">A voice-first service that turns a phone call in Hindi or Bhojpuri into the written dispute letter a bank demands after an unauthorised debit, then reads it back line by line so the customer knows exactly what she is signing.</p>
-  <p style="margin-top:36px"><span class="pill">Working prototype</span><span class="pill">Runs with docker compose up</span><span class="pill">No keys needed</span><span class="pill">80 unit + 2 browser tests</span></p>
+  <p style="margin-top:36px"><span class="pill">Working prototype</span><span class="pill">Runs with docker compose up</span><span class="pill">No keys needed</span><span class="pill">100 unit tests + 2 browser test suites</span></p>
   <p style="position:absolute;bottom:40px;font-size:18px;opacity:.85">Team: Shivendra Narayan Tripathi (B.Tech IT, Cybersecurity, Delhi Technological University) and team</p>
 </section>
 
@@ -60,10 +60,10 @@
       </ul>
     </div>
     <div class="grid2" style="gap:16px">
-      <div class="card stat"><div class="big">~89%</div><p>of Indians do not speak English (Census 2011)</p></div>
-      <div class="card stat"><div class="big">13 cr</div><p>Jan Dhan accounts were inoperative in July 2025, of 56 crore</p></div>
-      <div class="card stat"><div class="big">₹22,845 cr</div><p>lost to cyber crime in 2024; 22.68 lakh incidents</p></div>
-      <div class="card stat"><div class="big">7.84 lakh</div><p>of 9.11 lakh complaints at RBI's processing centre closed as non-maintainable or not complaints (FY25)</p></div>
+      <div class="card stat"><p style="margin:0"><span class="big">~89%</span> of Indians do not speak English (Census 2011).</p></div>
+      <div class="card stat"><p style="margin:0"><span class="big">13 crore</span> Jan Dhan accounts were inoperative in July 2025, out of 56 crore.</p></div>
+      <div class="card stat"><p style="margin:0"><span class="big">₹22,845 crore</span> was lost to cyber crime in 2024, across 22.68 lakh incidents.</p></div>
+      <div class="card stat"><p style="margin:0"><span class="big">7.84 lakh</span> of 9.11 lakh complaints at RBI's processing centre were closed as non-maintainable or not complaints (FY25).</p></div>
     </div>
   </div>
   <div class="foot"><span>Sources on the last page</span><span>Bolo Arzi</span></div>
@@ -152,10 +152,10 @@
   <h2>A working, tested prototype that runs with one command.</h2>
   <div class="grid2">
     <ul>
-      <li><b>Conversation engine</b> as a pure state machine: every step, fallback and correction is unit-tested (80 tests).</li>
+      <li><b>Conversation engine</b> as a pure state machine: every step, fallback and correction is unit-tested (100 tests).</li>
       <li><b>On-device Hindi understanding:</b> number words 0–99, सौ / हज़ार / लाख, साढ़े / डेढ़ / ढाई, digit strings, आज / कल / परसों, month names, banks such as "स्टेट बैंक" → State Bank of India, Bhojpuri yes/no such as "ठीक बा".</li>
       <li><b>Unclear speech ladder:</b> sorry and repeat, then yes/no questions, then "move to a quieter place" with progress saved and resumable.</li>
-      <li><b>Safety interrupts:</b> if she starts reading an OTP or PIN, it stops her, hides the transcript and never stores it.</li>
+      <li><b>Safety interrupts:</b> if she says "OTP" or "PIN" and starts reading digits, it stops her, hides the transcript and never stores it.</li>
       <li><b>Print-shop page</b> with A4 output, approval stamp and QR seal; <b>deadline timeline</b> from RBI rules.</li>
     </ul>
     <ul>
@@ -175,7 +175,7 @@
   <div class="grid2">
     <ul>
       <li>Never asks for an OTP, PIN, CVV, card number or money, and says so at the start of every call.</li>
-      <li>Interrupts and discards any OTP or PIN being read out. Keeps only the last four account digits. Keeps no audio.</li>
+      <li>If a caller says "OTP", "PIN" or "card number" and starts reading digits, it interrupts, hides the transcript and discards it. Shows and keeps only the last four account digits. Keeps no audio.</li>
       <li>In production it only answers calls she starts; it calls back only after her missed call. The number is published only through banks, CSCs and legal aid clinics.</li>
       <li>"Delete everything" wipes her data. Never promises the money will return; it files correctly and on time, and the bank decides.</li>
     </ul>

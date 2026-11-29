@@ -9,6 +9,7 @@ export function norm(input: string): string {
   let s = input.normalize('NFC');
   s = s.replace(/[०-९]/g, (d) => String(DEV_DIGITS.indexOf(d)));
   s = s.replace(/(\d),(?=\d)/g, '$1'); // 8,000 -> 8000
+  s = s.replace(/(\d+)\.\d+/g, '$1'); // paise are dropped: 2500.50 -> 2500
   s = s.toLowerCase();
   s = s.replace(/़/g, ''); // nukta: ज़ -> ज, ड़ -> ड
   s = s.replace(/ँ/g, 'ं'); // chandrabindu -> anusvara: हाँ -> हां
@@ -38,7 +39,7 @@ HI_0_99.forEach((w, i) => NUM_WORDS.set(norm(w), i));
 const EXTRA: Record<string, number> = {
   पांच: 5, छः: 6, छे: 6, छ: 6, सुन्ना: 0, जीरो: 0, एगो: 1, दुगो: 2,
   ek: 1, do: 2, teen: 3, tin: 3, char: 4, chaar: 4, panch: 5, paanch: 5, chhe: 6, chah: 6, saat: 7,
-  aath: 8, ath: 8, nau: 9, das: 10, bees: 20, tees: 30, chalis: 40, pachas: 50, sau: 100,
+  aath: 8, ath: 8, nau: 9, das: 10, bees: 20, tees: 30, chalis: 40, pachas: 50,
   zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
   फाइव: 5, वन: 1, टू: 2, थ्री: 3, फोर: 4, सिक्स: 6, सेवन: 7, एट: 8, नाइन: 9,
 };
@@ -133,7 +134,10 @@ export function parseDigits(input: string): string {
 
 // ---------- yes / no ----------
 const YES = new Set(
-  ['हां', 'हाँ', 'हा', 'हं', 'जी', 'ठीक', 'सही', 'बिल्कुल', 'बिलकुल', 'एकदम', 'ओके', 'हांजी', 'haan', 'han', 'ha', 'haa', 'ji', 'theek', 'thik', 'sahi', 'yes', 'ok', 'okay', 'yeah', 'हम्म'].map(norm),
+  ['हां', 'हाँ', 'हा', 'हं', 'ठीक', 'सही', 'बिल्कुल', 'बिलकुल', 'एकदम', 'ओके', 'हांजी', 'haan', 'han', 'ha', 'haa', 'ji', 'theek', 'thik', 'sahi', 'yes', 'ok', 'okay', 'yeah', 'हम्म'].map(norm),
+);
+// "जी" alone means yes, but "जी नहीं" means no, so it is only a yes on its own.
+const JI = new Set(['जी', 'ji', 'जी।'].map(norm)
 );
 const NO = new Set(
   ['नहीं', 'नही', 'ना', 'नाहीं', 'नाही', 'गलत', 'ग़लत', 'नो', 'मत', 'नइखे', 'naa', 'na', 'nahi', 'nahin', 'naahi', 'galat', 'no', 'nope', 'wrong'].map(norm),
@@ -151,13 +155,20 @@ export function parseYesNo(input: string): YesNo {
   const n = t.some((w) => NO.has(w));
   if (y && !n) return 'yes';
   if (n && !y) return 'no';
+  if (!y && !n && t.length > 0 && t.every((w) => JI.has(w) || YES_FILLER.has(w)) && t.some((w) => JI.has(w))) return 'yes';
   return null;
+}
+
+/** The whole answer is just yes/no words ("हाँ जी", "ना"): not a name or a place. */
+export function isBareYesNo(input: string): boolean {
+  const t = tokens(input);
+  return t.length > 0 && t.every((w) => YES.has(w) || NO.has(w) || JI.has(w) || YES_FILLER.has(w));
 }
 
 /** True only for a bare approval such as "हाँ", "ठीक बा", "हाँ पक्का कर दो". */
 export function isYesAlone(input: string): boolean {
   const t = tokens(input);
-  return t.length > 0 && t.some((w) => YES.has(w)) && t.every((w) => YES.has(w) || YES_FILLER.has(w));
+  return t.length > 0 && (t.some((w) => YES.has(w)) || t.some((w) => JI.has(w))) && t.every((w) => YES.has(w) || JI.has(w) || YES_FILLER.has(w));
 }
 
 // ---------- spoken Hindi output ----------
@@ -203,16 +214,32 @@ export function formatINR(n: number): string {
 }
 
 // ---------- safety ----------
-const SECRET_WORDS = /(otp|ओटीपी|ओ टी पी|pin|पिन|cvv|सीवीवी|पासवर्ड|password|mpin|एमपिन|कार्ड नंबर|card number)/;
+const SECRET_TOKENS = new Set(['otp', 'ओटीपी', 'pin', 'पिन', 'cvv', 'सीवीवी', 'पासवर्ड', 'password', 'mpin', 'एमपिन', 'upi'].map(norm));
+const SECRET_PHRASES = ['ओ टी पी', 'कार्ड नंबर', 'card number', 'card no', 'यूपीआई पिन'].map(norm);
+function mentionsSecret(input: string): boolean {
+  const n = norm(input);
+  return tokens(input).some((w) => SECRET_TOKENS.has(w)) || SECRET_PHRASES.some((p) => n.includes(p));
+}
 
 /** OTP / PIN / CVV / card number being read out. Never stored, never shown. */
 export function containsSecret(input: string, opts: { allowLongDigits?: boolean } = {}): boolean {
   const n = norm(input);
   const digits = parseDigits(input);
   const longestRun = Math.max(0, ...(n.match(/\d+/g) ?? []).map((r) => r.length));
-  if (SECRET_WORDS.test(n) && digits.length >= 3) return true;
+  if (mentionsSecret(input) && digits.length >= 3) return true;
   if (!opts.allowLongDigits && (longestRun >= 12 || digits.length >= 12)) return true;
   return false;
+}
+
+const NEGATIONS = new Set(['नहीं', 'नही', 'ना', 'नाहीं', 'नाही', 'nahi', 'na', 'not'].map(norm));
+
+/** For a correction, the part that holds the new value: "आठ हज़ार नहीं, नौ हज़ार" -> "नौ हज़ार". */
+export function correctionPart(input: string): string {
+  const t = tokens(input);
+  let last = -1;
+  t.forEach((w, i) => NEGATIONS.has(w) && (last = i));
+  const after = last >= 0 ? t.slice(last + 1).join(' ').trim() : '';
+  return after || dropNegated(input);
 }
 
 /** Remove "X नहीं" so that "कल रात कटा, आज नहीं" keeps only "कल रात कटा". */

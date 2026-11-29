@@ -17,7 +17,7 @@ docker compose up
 Open **http://localhost:3000**. No `.env` and no keys are needed.
 
 - **▶ Play sample call (Sunita)**: a complete scripted call with pre-recorded Hindi audio. It works in any browser.
-- **📞 Call** (live): uses your microphone with Chrome's Hindi speech recognition (`hi-IN`). Use Chrome on desktop or Android.
+- **📞 Call** (live): uses your microphone with Chrome's Hindi speech recognition (`hi-IN`). Use Chrome on desktop or Android. Browsers allow the microphone only on `localhost` or HTTPS.
 - **Print shop →**: the page a print shop or CSC operator uses to print the letter from the six-digit code.
 
 Without Docker: `npm ci && npm run build && npm start`.
@@ -30,17 +30,17 @@ Without Docker: `npm ci && npm run build && npm start`.
 | 2 | — | Urgent steps first: call **1930** and the bank. Logs the reporting time |
 | 3 | "ना, केहू के कुछ ना बतवनी" | Screening: did she share an OTP or PIN, or click a link? |
 | 4 | name, bank, branch | Understands "स्टेट बैंक" → State Bank of India |
-| 5 | "पता ना…" | Unclear: says sorry and asks again. Second miss: yes/no questions. Third: suggests a quieter place and saves progress |
+| 5 | "पता ना…" | Unclear: says sorry and asks again. Second miss: yes/no questions for bank and date, digit-by-digit for the amount, "speak slowly" otherwise. Third: suggests a quieter place and saves progress |
 | 6 | "चार दो सात एक" | Keeps **only the last four digits** and reads them back in pairs |
 | 7 | date, amount | Understands "आज सुबह", "कल रात", "साढ़े तीन हज़ार", "28 नवंबर" |
 | 8 | "पइसा कल रात कटल रहे, आज ना" | Read-back: she corrects a line by voice, and that line is re-read |
-| 9 | "हाँ, पक्का कर दीं" | Only a bare yes finalises. Seals the letter (SHA-256), prints a six-digit code, shows RBI deadlines |
+| 9 | "हाँ, पक्का कर दीं" | Only a bare yes finalises. Seals the letter with a short SHA-256 fingerprint, gives a six-digit print code, shows RBI deadlines |
 
 ## Safety by design
 
 - Never asks for an OTP, PIN, CVV, card number or money, and says so at the start of every call.
-- If a caller starts reading out an OTP or PIN, it **interrupts**, hides the transcript and never stores it.
-- Keeps only the last four account digits. No audio is stored. "Delete everything" wipes the device.
+- If a caller says "OTP", "PIN", "CVV" or "card number" followed by digits, or reads out a card-length number, it **interrupts**, hides the transcript and never stores it. (A bare 6-digit number with no such word cannot be told apart from an amount, so the opening warning matters.)
+- Keeps only the last four account digits, on screen and in storage. No audio is stored. "Delete everything" wipes the device.
 - **The language model never writes letter text.** Letters come from fixed, reviewable templates with a fixed Hindi twin for every paragraph.
 - Never promises the money will come back. An honest second template is used if the caller did share an OTP.
 - Each approved letter carries a stamp: *"Read back to the customer in Hindi and approved by voice"*, the time, the print code and a voice seal (hash of the approved text) in a QR code.
@@ -73,7 +73,7 @@ Speech understanding runs **on the device with rules**. If they cannot understan
 ## Tests
 
 ```bash
-npm test                              # 80 unit tests: parsers, dates, banks, timeline, the full call, safety
+npm test                              # 100 unit tests: parsers, dates, banks, timeline, the full call, safety, review regressions
 python3 e2e/test_e2e.py               # real Chrome: sample call → letter → stamp → timeline → print page (desktop + mobile)
 python3 e2e/test_live_mock.py         # real Chrome, simulated microphone: live call, OTP redaction, mic blocked, pause and resume
 ```

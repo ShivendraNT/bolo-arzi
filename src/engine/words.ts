@@ -76,7 +76,7 @@ export function transliterate(text: string): string {
 
 // ---------- name / branch ----------
 const NAME_FILLER = new Set(
-  ['मेरा', 'मेरी', 'हमार', 'हमरा', 'हमर', 'नाम', 'है', 'हैं', 'बा', 'हूं', 'हूँ', 'हई', 'जी', 'my', 'name', 'is', 'i', 'am', 'mera', 'naam', 'hai', 'ba'].map(norm),
+  ['मेरा', 'मेरी', 'हमार', 'हमरा', 'हमर', 'नाम', 'है', 'हैं', 'बा', 'ह', 'हवे', 'बानी', 'हईं', 'हूं', 'हूँ', 'हई', 'जी', 'my', 'name', 'is', 'i', 'am', 'mera', 'naam', 'hai', 'ba'].map(norm),
 );
 const BRANCH_FILLER = new Set(
   ['शाखा', 'ब्रांच', 'ब्रांच', 'branch', 'में', 'मे', 'वाला', 'वाली', 'के', 'की', 'का', 'पास', 'है', 'बा', 'हमार', 'हमरा', 'मेरा', 'मेरी', 'खाता', 'बैंक', 'वाले', 'शाखा।', 'me', 'mein', 'wala', 'hai'].map(norm),
@@ -102,13 +102,13 @@ export function parsePlace(input: string): { hi: string; en: string } | null {
 // ---------- banks ----------
 export type Bank = { en: string; hi: string; aliases: string[] };
 export const BANKS: Bank[] = [
-  { en: 'State Bank of India', hi: 'स्टेट बैंक ऑफ़ इंडिया', aliases: ['एसबीआई', 'एस बी आई', 'स्टेट बैंक', 'sbi', 'state bank'] },
+  { en: 'State Bank of India', hi: 'स्टेट बैंक ऑफ़ इंडिया', aliases: ['एसबीआई', 'एस बी आई', 'स्टेट बैंक', 'स्टेट बैंक ऑफ इंडिया', 'sbi', 'state bank', 'state bank of india'] },
   { en: 'Punjab National Bank', hi: 'पंजाब नेशनल बैंक', aliases: ['पीएनबी', 'पी एन बी', 'पंजाब नेशनल', 'pnb', 'punjab national'] },
   { en: 'Bank of Baroda', hi: 'बैंक ऑफ़ बड़ौदा', aliases: ['बड़ौदा', 'बरोदा', 'baroda', 'bob'] },
   { en: 'Canara Bank', hi: 'केनरा बैंक', aliases: ['केनरा', 'कैनरा', 'canara'] },
-  { en: 'Union Bank of India', hi: 'यूनियन बैंक', aliases: ['यूनियन', 'union bank'] },
-  { en: 'Central Bank of India', hi: 'सेंट्रल बैंक', aliases: ['सेंट्रल', 'central bank'] },
-  { en: 'Indian Overseas Bank', hi: 'इंडियन ओवरसीज़ बैंक', aliases: ['ओवरसीज', 'आईओबी', 'iob', 'overseas'] },
+  { en: 'Union Bank of India', hi: 'यूनियन बैंक', aliases: ['यूनियन', 'यूनियन बैंक ऑफ इंडिया', 'union bank', 'union bank of india'] },
+  { en: 'Central Bank of India', hi: 'सेंट्रल बैंक', aliases: ['सेंट्रल', 'सेंट्रल बैंक ऑफ इंडिया', 'central bank', 'central bank of india'] },
+  { en: 'Indian Overseas Bank', hi: 'इंडियन ओवरसीज़ बैंक', aliases: ['ओवरसीज', 'इंडियन ओवरसीज बैंक', 'आईओबी', 'iob', 'overseas', 'indian overseas bank'] },
   { en: 'Indian Bank', hi: 'इंडियन बैंक', aliases: ['इंडियन बैंक', 'indian bank'] },
   { en: 'Bank of India', hi: 'बैंक ऑफ़ इंडिया', aliases: ['बैंक ऑफ इंडिया', 'बैंक आफ इंडिया', 'bank of india'] },
   { en: 'India Post Payments Bank', hi: 'इंडिया पोस्ट पेमेंट्स बैंक', aliases: ['पोस्ट', 'डाकघर', 'डाक', 'post office', 'india post', 'ippb'] },
@@ -181,6 +181,11 @@ export function parseDate(input: string, now: Date): string | null {
     if (month === null && day > today.getDate()) m -= 1;
     if (month !== null && year === undefined && month > today.getMonth()) y -= 1;
     return toISODate(new Date(y, m, day));
+  }
+  // "दो दिन पहले" / "3 din pahle" / "4 days ago"
+  if (has('पहले', 'पहिले', 'pahle', 'pehle', 'ago') && has('दिन', 'din', 'days', 'day')) {
+    const n = nums.find((x) => x >= 1 && x <= 60);
+    if (n) return toISODate(addDays(today, -n));
   }
   if (has('परसों', 'परसो', 'parson', 'parso')) return toISODate(addDays(today, -2));
   if (has('कल', 'काल्ह', 'काल', 'kal', 'yesterday')) return toISODate(addDays(today, -1));

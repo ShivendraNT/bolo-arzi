@@ -25,6 +25,13 @@ async function aiRewrite(field: string, text: string): Promise<string | null> {
   }
 }
 
+/** Show only the last four digits of an account number on screen. */
+function maskAccount(text: string): string {
+  const digits = [...text].filter((c) => /[0-9०-९]/.test(c)).length;
+  let seen = 0;
+  return [...text].map((c) => (/[0-9०-९]/.test(c) ? (++seen <= digits - 4 ? '•' : c) : c)).join('');
+}
+
 const OFFLINE: Banner = { kind: 'offline', hi: 'इंटरनेट बंद है। आपकी बात सेव है।', en: 'You are offline. Your progress is saved; the letter and print still work.' };
 
 declare global {
@@ -173,8 +180,9 @@ function CallApp() {
         setStatus('paused');
         return;
       }
-      if (banner?.kind === 'network') setBanner(null);
+      setBanner((b) => (b?.kind === 'network' ? null : b));
       setStatus('thinking');
+      const askedStep = m.s.step;
       let understood = r.kind === 'text' ? r.text : '';
       // Rules first. If they miss a data answer and a key is set, ask the AI to rewrite it.
       if (r.kind === 'text' && kind === 'live' && llmOn.current && AI_STEPS[m.s.step]) {
@@ -185,7 +193,7 @@ function CallApp() {
       }
       if (!alive()) return;
       turn = r.kind === 'text' ? m.handle({ type: 'heard', text: understood }) : m.handle({ type: 'silence' });
-      setHeard(r.kind === 'text' ? { text: turn.redact ? '' : r.text, redacted: !!turn.redact } : null);
+      setHeard(r.kind === 'text' ? { text: turn.redact ? '' : askedStep === 'last4' ? maskAccount(r.text) : r.text, redacted: !!turn.redact } : null);
       setInterim('');
       if (m.s.step === 'done' && m.s.printCode && m.s.approvedAt) {
         // Seal the exact text she approved, and file it for the print shop, before saying goodbye.
@@ -196,10 +204,14 @@ function CallApp() {
       }
       sync();
     }
-  }, [support.recognition, banner?.kind]);
+  }, [support.recognition]);
 
-  // Mask digits in the live transcript the moment a secret is being read out.
-  const shownInterim = containsSecret(interim) ? interim.replace(/[0-9०-९]/g, '•') : interim;
+  // Hide the live transcript the moment a secret is being read out; show only the last four account digits.
+  const shownInterim = containsSecret(interim, { allowLongDigits: snap.step === 'last4' })
+    ? '🔒 …'
+    : snap.step === 'last4'
+      ? maskAccount(interim)
+      : interim;
   const autoplay = useRef(false);
   useEffect(() => {
     // ?demo=1 starts the sample call straight away (used to record the demo video).
@@ -293,7 +305,7 @@ function Intro() {
       <div className="rounded-2xl border border-green/30 bg-green/5 p-4 text-sm">
         <p className="font-semibold text-green">Safe by design</p>
         <p className="mt-1 text-ink-2">
-          Never asks for an OTP, PIN, CVV or money, and interrupts if you start saying one. Keeps only the last four account digits and no audio. Letters come from fixed templates, never from an AI model. Everything stays on this device.
+          Never asks for an OTP, PIN, CVV or money, and stops you if you start reading one out. Shows and keeps only the last four account digits, and no audio. Letters come from fixed templates, never from an AI model. Everything stays on this device.
         </p>
       </div>
     </section>

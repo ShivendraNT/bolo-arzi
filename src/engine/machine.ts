@@ -1,7 +1,7 @@
 // The whole phone call as a pure state machine: text in, spoken lines out.
 // No audio, no network, no DOM, so every path is unit-tested.
 import {
-  containsSecret, digitsInPairs, digitsSpoken, dropNegated, hindiNumberWords, isYesAlone, norm,
+  containsSecret, correctionPart, digitsInPairs, digitsSpoken, hindiNumberWords, isBareYesNo, isYesAlone, norm,
   parseAmount, parseDigits, parseYesNo,
 } from './hindi';
 import {
@@ -262,6 +262,10 @@ export class Machine {
         }
         return this.unclear();
       case 'screen':
+        // A mixed answer ("OTP नहीं बताया पर लिंक दबाया") must never become "neither": ask one at a time.
+        if (/(लिंक|link)/.test(norm(text)) && /(otp|ओटीपी|पिन|pin|पर|लेकिन|मगर|but)/.test(norm(text))) {
+          return this.go('screen_otp', [{ hi: 'ठीक है, एक-एक करके पूछती हूँ।', en: 'Okay, let me ask one at a time.' }]);
+        }
         if (yn === 'no') {
           d.otpShared = false;
           d.clickedLink = false;
@@ -281,7 +285,7 @@ export class Machine {
         this.confirm('clickedLink');
         return this.go('name');
       case 'name': {
-        const n = yn ? null : parseName(text);
+        const n = isBareYesNo(text) ? null : parseName(text);
         if (!n) return this.unclear();
         d.name = n.en;
         d.nameHi = n.hi;
@@ -304,7 +308,7 @@ export class Machine {
         return this.unclear();
       }
       case 'branch': {
-        const p = yn ? null : parsePlace(text);
+        const p = isBareYesNo(text) ? null : parsePlace(text);
         if (!p) return this.unclear();
         d.branch = p.en;
         d.branchHi = p.hi;
@@ -435,7 +439,7 @@ export class Machine {
     const d = this.s.data;
     const now = this.now();
     const n = norm(text);
-    const clean = dropNegated(text);
+    const clean = correctionPart(text);
     const unit = this.letter[this.s.line];
     let changed = false;
     let dateChanged = false;
@@ -468,7 +472,7 @@ export class Machine {
           changed = true;
         }
       } else if (f === 'debitDate') {
-        const date = parseDate(text, now);
+        const date = parseDate(clean, now) ?? parseDate(text, now);
         if (date && date <= toISODate(now) && date !== d.debitDate) {
           d.debitDate = date;
           changed = dateChanged = true;

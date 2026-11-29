@@ -27,7 +27,10 @@ function readBody(req, limit = 4096) {
     let data = '';
     req.on('data', (c) => {
       data += c;
-      if (data.length > limit) reject(new Error('too large'));
+      if (data.length > limit) {
+        reject(new Error('too large'));
+        req.destroy();
+      }
     });
     req.on('end', () => resolve(data));
     req.on('error', reject);
@@ -73,7 +76,17 @@ async function extract(field, text) {
 }
 
 const server = http.createServer(async (req, res) => {
-  const url = new URL(req.url, 'http://localhost');
+  try {
+    await handle(req, res);
+  } catch {
+    // A malformed URL or request must never take the server down.
+    if (!res.headersSent) send(res, 400, { error: 'bad request' });
+    else res.destroy();
+  }
+});
+
+async function handle(req, res) {
+  const url = new URL(req.url || '/', 'http://localhost');
   if (url.pathname === '/api/health') return send(res, 200, { ok: true, llm: !!LLM_API_KEY });
   if (url.pathname === '/api/extract') {
     if (req.method !== 'POST') return send(res, 405, { error: 'POST only' });
@@ -104,6 +117,6 @@ const server = http.createServer(async (req, res) => {
     });
     res.end(buf);
   });
-});
+}
 
 server.listen(PORT, () => console.log(`Bolo Arzi running on http://localhost:${PORT} (AI fallback ${LLM_API_KEY ? 'on' : 'off: key not set'})`));

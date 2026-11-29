@@ -27,3 +27,16 @@ cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-i', video, *inputs, '-filter_comp
 subprocess.check_call(cmd)
 d = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', dst]).decode())
 print(f'video {vdur:.1f}s wall {wall:.1f}s shift {shift:.2f}s -> {dst} {d:.1f}s ({os.path.getsize(dst)/1e6:.1f} MB)')
+
+# Append a 4-second end card (silent) if one was rendered.
+card = os.path.join(OUT, 'endcard.png')
+if os.path.exists(card):
+    tmp = os.path.join(OUT, 'endcard.mp4')
+    subprocess.check_call(['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-t', '4', '-i', card, '-f', 'lavfi', '-t', '4', '-i', 'anullsrc=r=48000:cl=mono',
+                           '-vf', 'fps=30,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-ac', '1', tmp])
+    main = dst.replace('.mp4', '-main.mp4')
+    os.replace(dst, main)
+    subprocess.check_call(['ffmpeg', '-y', '-loglevel', 'error', '-i', main, '-i', tmp, '-filter_complex', '[0:v][0:a][1:v][1:a]concat=n=2:v=1:a=1[v][a]',
+                           '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', dst])
+    d = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', dst]).decode())
+    print(f'with end card: {d:.1f}s')

@@ -77,6 +77,7 @@ export class BrowserAdapter implements SpeechAdapter {
       rec.continuous = false;
       rec.maxAlternatives = 1;
       let finalText = '';
+      let lastInterim = '';
       let settled = false;
       let heardAnything = false;
       const settle = (r: ListenResult) => {
@@ -102,6 +103,7 @@ export class BrowserAdapter implements SpeechAdapter {
           if (r.isFinal) finalText += r[0].transcript;
           else interim += r[0].transcript;
         }
+        lastInterim = interim;
         onInterim?.((finalText + ' ' + interim).trim());
         if (finalText) settle({ kind: 'text', text: finalText.trim() });
       };
@@ -113,7 +115,11 @@ export class BrowserAdapter implements SpeechAdapter {
         else if (err === 'aborted') settle({ kind: 'error', error: 'aborted' });
         else settle({ kind: 'silence' });
       };
-      rec.onend = () => settle(finalText ? { kind: 'text', text: finalText.trim() } : { kind: 'silence' });
+      // Chrome sometimes stops before finalising: keep what it already heard.
+      rec.onend = () => {
+        const text = (finalText || lastInterim).trim();
+        settle(text ? { kind: 'text', text } : { kind: 'silence' });
+      };
       try {
         rec.start();
       } catch {

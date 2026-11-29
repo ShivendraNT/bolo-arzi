@@ -27,7 +27,7 @@ class FakeRec {
 }
 window.webkitSpeechRecognition = FakeRec;
 window.SpeechRecognition = FakeRec;
-window.speechSynthesis.speak = (u) => setTimeout(() => u.onend && u.onend(), 5);
+window.speechSynthesis.speak = (u) => setTimeout(() => u.onend && u.onend(), 400);
 window.speechSynthesis.cancel = () => {};
 """
 
@@ -66,7 +66,8 @@ def main():
         page.get_by_test_id("call").click()
         expect(page.get_by_test_id("mode")).to_have_text("Live call")
         expect(page.get_by_test_id("transcript")).to_contain_text("hidden for your safety", timeout=20000)
-        expect(page.get_by_test_id("stamp")).to_be_visible(timeout=60000)
+        expect(page.get_by_test_id("transcript")).to_contain_text("••••••••••••4271", timeout=60000)
+        expect(page.get_by_test_id("stamp")).to_be_visible(timeout=90000)
         body = page.content()
         assert "456789" not in body, "OTP digits leaked into the page"
         assert "12345678" not in body, "full account number leaked"
