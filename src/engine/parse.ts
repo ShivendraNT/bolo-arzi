@@ -65,8 +65,11 @@ function build(L: LangPack) {
     let total = 0;
     let cur = 0;
     let frac = 0;
-    for (const t of run) {
-      if (DIGITS.test(t)) cur += Number(t);
+    for (let i = 0; i < run.length; i++) {
+      const t = run[i];
+      // Chrome glues a spoken number word to its zeros: "दो000" is 2 × 1000, not 2 + 0.
+      if (/^0{2,}$/.test(t) && i > 0 && NUM.has(run[i - 1])) cur *= 10 ** t.length;
+      else if (DIGITS.test(t)) cur += Number(t);
       else if (NUM.has(t)) cur += NUM.get(t)!;
       else if (WHOLE.has(t)) cur += WHOLE.get(t)!;
       else if (PREFIX.has(t)) frac = PREFIX.get(t)!;

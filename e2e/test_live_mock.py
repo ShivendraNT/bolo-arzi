@@ -18,6 +18,15 @@ class FakeRec {
       if (window.__mode === 'deny') return this.onerror && this.onerror({ error: 'not-allowed' });
       const t = window.__heard.shift();
       if (t === undefined || t === '') { this.onerror && this.onerror({ error: 'no-speech' }); return this.onend && this.onend(); }
+      if (window.__mode === 'hang') {  // Chrome hears her word by word but never finalises (background noise)
+        const words = t.split(' '); let i = 0;
+        const tick = () => {
+          const res = [[{ transcript: words.slice(0, ++i).join(' ') }]]; res[0].isFinal = false;
+          this.onresult && this.onresult({ resultIndex: 0, results: res });
+          if (i < words.length) setTimeout(tick, 250);
+        };
+        return tick();
+      }
       const res = [[{ transcript: t }]]; res[0].isFinal = true;
       this.onresult && this.onresult({ resultIndex: 0, results: res });
       this.onend && this.onend();
@@ -97,8 +106,16 @@ def main():
         expect(page.get_by_test_id("prompt")).to_contain_text("नाम", timeout=15000)
         ctx.close()
 
+        # 4. Chrome never finalises: her turn still ends after a short pause, and "दो000" (a number word
+        #    glued to its zeros, as Chrome writes "do hazaar") is ₹2,000.
+        ctx, page, errors = page_with(b, ["कल मेरे दो000 कट गए, मैंने नहीं निकाले"], mode="hang")
+        page.get_by_test_id("call").click()
+        expect(page.locator('[data-field="amount"]')).to_contain_text("₹2,000", timeout=20000)
+        assert not errors, errors
+        ctx.close()
+
         b.close()
-        print("LIVE-PATH OK: full call, OTP redaction, account-number trimming, mic blocked, pause and resume")
+        print("LIVE-PATH OK: full call, OTP redaction, account-number trimming, mic blocked, pause and resume, no-final turns, glued numbers")
 
 if __name__ == "__main__":
     main()

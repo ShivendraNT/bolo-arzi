@@ -202,6 +202,7 @@ export class BrowserAdapter implements SpeechAdapter {
   }
 
   listen({ timeoutMs, onInterim }: { timeoutMs: number; onInterim?: (t: string) => void }): Promise<ListenResult> {
+    const END_PAUSE_MS = 1600; // her turn ends after this much quiet once she has said something
     if (this.stopped) return Promise.resolve({ kind: 'error', error: 'aborted' }); // an ended call never reopens the mic
     if (!Recognition) return Promise.resolve({ kind: 'error', error: 'no-support' });
     return new Promise((resolve) => {
@@ -215,10 +216,12 @@ export class BrowserAdapter implements SpeechAdapter {
       let lastInterim = '';
       let settled = false;
       let heardAnything = false;
+      let pause: ReturnType<typeof setTimeout> | undefined;
       const settle = (r: ListenResult) => {
         if (settled) return;
         settled = true;
         clearTimeout(timer);
+        clearTimeout(pause);
         try {
           rec.abort();
         } catch {
@@ -241,6 +244,13 @@ export class BrowserAdapter implements SpeechAdapter {
         lastInterim = interim;
         onInterim?.((finalText + ' ' + interim).trim());
         if (finalText) settle({ kind: 'text', text: finalText.trim() });
+        // Chrome can wait a long time (or forever, with background noise) to finalise. When she has
+        // stopped talking for a moment, take what it heard as her answer.
+        clearTimeout(pause);
+        pause = setTimeout(() => {
+          const text = (finalText + ' ' + lastInterim).trim();
+          if (text) settle({ kind: 'text', text });
+        }, END_PAUSE_MS);
       };
       rec.onerror = (e: any) => {
         const err = e.error;

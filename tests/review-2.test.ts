@@ -106,6 +106,12 @@ describe('5-9, 12-14. words, numbers, dates, banks', () => {
     expect(H.secret('पिन कोड 841428')).toBe(false);
     expect(P.secret('my upi pin is 1234')).toBe(true);
   });
+  it('Chrome glues a number word to its zeros: दो000 is 2000', () => {
+    expect(H.amount('कल मेरे दो000 कट गए')).toBe(2000);
+    expect(H.amount('आठ000 रुपये')).toBe(8000);
+    expect(H.numbersIn('सुबह 9:00 बजे')).toEqual([9, 0]); // written digits are left alone
+    expect(H.amount('कल मेरे 2000 कट गए')).toBe(2000);
+  });
   it('the live transcript hides a PIN from its first digit', () => {
     expect(H.secret('हमार एटीएम के पिन चार', { partial: true })).toBe(true);
     expect(H.secret('हमार एटीएम के पिन चार')).toBe(false); // a finished sentence needs 3 digits
