@@ -145,7 +145,8 @@ def run(p, label, device, engine, channel):
     bt = getattr(p, engine)
     browser = bt.launch(channel=channel) if channel else bt.launch()
     errors = []
-    ai = p.request.new_context().get(BASE + "api/health").json().get("ai", False)
+    h = p.request.new_context().get(BASE + "api/health")
+    ai = h.ok and h.json().get("ai", False)  # static hosting (GitHub Pages) has no server
 
     def new_page(init=""):
         ctx = browser.new_context(**dev)
@@ -202,7 +203,7 @@ def run(p, label, device, engine, channel):
     c.expect(page.get_by_test_id("lang-ta")).to_have_attribute("aria-checked", "true")
     if not ai:
         c.expect(page.get_by_test_id("call")).to_be_disabled()
-        c.expect(page.get_by_test_id("call-note")).to_contain_text("need the AI layer")
+        c.expect(page.get_by_test_id("call-note")).to_contain_text("Hindi and English work")
     page.get_by_test_id("lang-hi").tap()
     c.expect(page.get_by_test_id("call")).to_be_enabled()
     c.expect(page.get_by_test_id("sample")).to_contain_text("Sunita")

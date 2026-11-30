@@ -67,7 +67,7 @@ def main():
             expect(page.get_by_test_id("lang-ta")).to_have_attribute("aria-checked", "true")
             if not AI:
                 expect(page.get_by_test_id("call")).to_be_disabled()
-                expect(page.get_by_test_id("call-note")).to_contain_text("need the AI layer")
+                expect(page.get_by_test_id("call-note")).to_contain_text("Hindi and English work")
             page.get_by_test_id("lang-hi").click()
             expect(page.get_by_test_id("call")).to_be_enabled()
             page.screenshot(path=f"{SHOTS}/{label}-5-languages.png", full_page=True)

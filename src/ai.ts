@@ -17,16 +17,24 @@ async function post<T>(path: string, body: unknown, timeoutMs: number): Promise<
   }
 }
 
-export type Caps = { ai: boolean; voices: boolean; model: string | null; /** a model is set, but its free quota for today is used up */ quota?: boolean };
+export type Caps = {
+  ai: boolean;
+  voices: boolean;
+  model: string | null;
+  /** a model is set, but its free quota for today is used up */
+  quota?: boolean;
+  /** false on static hosting (the GitHub Pages web demo): no server, so no AI */
+  server?: boolean;
+};
 
 /** What this server can do: the AI layer (a model is configured) and natural voices. */
 export async function capabilities(): Promise<Caps> {
   try {
     const r = await fetch(`${BASE}api/health`);
     const j = r.ok ? await r.json() : null;
-    return { ai: !!j?.ai, voices: !!j?.voices, model: j?.model ?? null, quota: !!j?.quota };
+    return { ai: !!j?.ai, voices: !!j?.voices, model: j?.model ?? null, quota: !!j?.quota, server: !!j };
   } catch {
-    return { ai: false, voices: false, model: null }; // static hosting (GitHub Pages): no server
+    return { ai: false, voices: false, model: null, server: false }; // static hosting (GitHub Pages): no server
   }
 }
 
