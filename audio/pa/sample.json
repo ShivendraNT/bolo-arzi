@@ -1,0 +1,313 @@
+{
+ "caller": "Manpreet Kaur",
+ "from": "Khanna",
+ "start": "2026-11-30T05:00:00.000Z",
+ "rng": 0.2835958241039742,
+ "turns": [
+  {
+   "text": "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ ਜੀ, ਮੇਰੇ ਖਾਤੇ ਵਿੱਚੋਂ ਅੱਠ ਹਜ਼ਾਰ ਰੁਪਏ ਨਿਕਲ ਗਏ ਨੇ, ਮੈਂ ਤਾਂ ਕਿਸੇ ਨੂੰ ਕੁਝ ਨਹੀਂ ਦੱਸਿਆ ਸੀ।",
+   "ai": {
+    "answer": null,
+    "unclear": false,
+    "facts": {
+     "complaint": "unauthorised_debit",
+     "amount": 8000,
+     "otpShared": false
+    }
+   }
+  },
+  {
+   "text": "ਹਾਂਜੀ, ਮੈਂ ਕੈਨਰਾ ਬੈਂਕ ਖੰਨਾ ਵਾਲੀ ਬ੍ਰਾਂਚ 'ਚ ਗੱਲ ਕਰ ਲਈ ਸੀ।",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {
+     "bank": "Canara Bank",
+     "branch": "Khanna",
+     "branchLocal": "ਖੰਨਾ",
+     "toldBank": true
+    }
+   }
+  },
+  {
+   "text": "ਨਹੀਂ ਜੀ, ਮੈਂ ਕਿਸੇ ਨੂੰ ਕੁਝ ਨਹੀਂ ਦੱਸਿਆ ਤੇ ਨਾ ਹੀ ਕੋਈ ਲਿੰਕ ਨੱਪਿਆ ਹੈ।",
+   "ai": {
+    "answer": "no",
+    "unclear": false,
+    "facts": {
+     "otpShared": false,
+     "clickedLink": false
+    }
+   }
+  },
+  {
+   "text": "ਮੇਰਾ ਨਾਮ ਮਨਪ੍ਰੀਤ ਕੌਰ ਹੈ ਜੀ।",
+   "ai": {
+    "answer": null,
+    "unclear": false,
+    "facts": {
+     "name": "Manpreet Kaur",
+     "nameLocal": "ਮਨਪ੍ਰੀਤ ਕੌਰ"
+    }
+   }
+  },
+  {
+   "text": "ਮੇਰਾ ਖਾਤਾ ਕੈਨਰਾ ਬੈਂਕ ਵਿੱਚ ਹੈ ਜੀ।",
+   "ai": {
+    "answer": null,
+    "unclear": false,
+    "facts": {
+     "bank": "Canara Bank"
+    }
+   }
+  },
+  {
+   "text": "ਮੇਰੀ ਬ੍ਰਾਂਚ ਖੰਨਾ ਵਿੱਚ ਹੈ ਜੀ।",
+   "ai": {
+    "answer": null,
+    "unclear": false,
+    "facts": {
+     "branch": "Khanna",
+     "branchLocal": "ਖੰਨਾ"
+    }
+   }
+  },
+  {
+   "text": "ਮੈਨੂੰ ਇੱਕ ਮਿੰਟ ਦਿਓ ਜੀ, ਮੈਂ ਆਪਣੀ ਪਾਸਬੁੱਕ ਲੱਭ ਲਵਾਂ।",
+   "ai": {
+    "answer": null,
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "ਮੈਨੂੰ ਆਪਣੀ ਪਾਸਬੁੱਕ ਲੱਭਣ ਦਿਓ ਜੀ, ਫਿਰ ਮੈਂ ਦੱਸਦੀ ਹਾਂ।",
+   "ai": {
+    "answer": null,
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "ਹਾਂਜੀ, ਮੇਰੇ ਖਾਤੇ ਦੇ ਆਖ਼ਰੀ ਚਾਰ ਨੰਬਰ 1691 ਹਨ ਜੀ।",
+   "ai": {
+    "answer": null,
+    "unclear": false,
+    "facts": {
+     "last4": "1691"
+    }
+   }
+  },
+  {
+   "text": "ਹਾਂਜੀ, ਬਿਲਕੁਲ ਠੀਕ ਹੈ ਜੀ।",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "ਅੱਜ ਹੀ ਪੈਸੇ ਕੱਢੇ ਗਏ ਨੇ ਜੀ।",
+   "ai": {
+    "answer": null,
+    "unclear": false,
+    "facts": {
+     "debitDate": "2026-11-30"
+    }
+   }
+  },
+  {
+   "text": "ਨਹੀਂ ਜੀ, ਮਾਫ਼ ਕਰਨਾ, ਪੈਸੇ ਤਾਂ ਕੱਲ੍ਹ 29 ਨਵੰਬਰ ਨੂੰ ਕੱਟੇ ਗਏ ਸੀ।",
+   "ai": {
+    "answer": "no",
+    "unclear": false,
+    "facts": {
+     "debitDate": "2026-11-29"
+    }
+   }
+  },
+  {
+   "text": "ਹਾਂਜੀ, ਬਿਲਕੁਲ ਠੀਕ ਹੈ ਜੀ।",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "ਹਾਂਜੀ, ਬਿਲਕੁਲ ਸਹੀ ਹੈ ਜੀ।",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "ਹਾਂਜੀ, ਠੀਕ ਹੈ ਜੀ।",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "ਹਾਂਜੀ, ਬਿਲਕੁਲ ਠੀਕ ਹੈ ਜੀ।",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "ਹਾਂਜੀ, ਬਿਲਕੁਲ ਠੀਕ ਹੈ ਜੀ।",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "ਹਾਂਜੀ, ਠੀਕ ਹੈ ਜੀ, ਇਹ ਸਭ ਸਹੀ ਲਿਖਿਆ ਹੈ।",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {
+     "otpShared": false,
+     "clickedLink": false
+    }
+   }
+  },
+  {
+   "text": "ਨਹੀਂ ਜੀ, ਮੈਂ ਤਾਂ ਗਲਤੀ ਨਾਲ ਅੱਜ ਕਹਿ ਦਿੱਤਾ ਸੀ, ਇਹ ਤਾਂ ਕੱਲ੍ਹ 29 ਨਵੰਬਰ ਨੂੰ ਹੋਇਆ ਸੀ।",
+   "ai": {
+    "answer": "no",
+    "unclear": false,
+    "facts": {
+     "debitDate": "2026-11-29"
+    }
+   }
+  },
+  {
+   "text": "ਬਸ ਉਹੀ 29 ਨਵੰਬਰ ਵਾਲੀ ਤਰੀਕ ਲਿਖ ਦਿਓ ਜੀ, ਮੇਰੇ ਖਾਤੇ ਦੇ ਆਖਰੀ ਚਾਰ ਨੰਬਰ 1691 ਹਨ।",
+   "ai": {
+    "answer": null,
+    "unclear": false,
+    "facts": {
+     "last4": "1691",
+     "debitDate": "2026-11-29"
+    }
+   }
+  },
+  {
+   "text": "ਮੇਰੇ ਖਾਤੇ ਵਿੱਚੋਂ 8000 ਰੁਪਏ ਕੱਲ੍ਹ 29 ਨਵੰਬਰ ਨੂੰ ਨਿਕਲ ਗਏ, ਮੈਂ ਨਹੀਂ ਕਢਵਾਏ। ਮੇਰੇ ਖਾਤੇ ਦੇ ਆਖਰੀ ਚਾਰ ਨੰਬਰ 1691 ਹਨ।",
+   "ai": {
+    "answer": null,
+    "unclear": false,
+    "facts": {
+     "complaint": "unauthorised_debit",
+     "last4": "1691",
+     "debitDate": "2026-11-29",
+     "amount": 8000
+    }
+   }
+  },
+  {
+   "text": "ਹਾਂ ਜੀ ਬਿਲਕੁਲ, ਇਹੀ ਲਿਖ ਦਿਓ, ਮੈਨੂੰ ਇਹ ਸਭ ਮਨਜ਼ੂਰ ਹੈ।",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "ਹਾਂ ਜੀ ਵੀਰ ਜੀ, ਬਿਲਕੁਲ ਪੱਕਾ ਕਰ ਦਿਓ, ਮੈਨੂੰ ਹੋਰ ਕੋਈ ਦਿੱਕਤ ਨਹੀਂ ਹੈ।",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "ਹਾਂ ਜੀ, ਬਿਲਕੁਲ ਪੱਕਾ ਕਰ ਦਿਓ ਜੀ।",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "ਹਾਂ ਜੀ, ਬਿਲਕੁਲ ਪੱਕਾ ਕਰ ਦਿਓ ਜੀ।",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "ਹਾਂ ਜੀ, ਪੱਕਾ ਕਰ ਦਿਓ ਜੀ।",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "ਹਾਂ ਜੀ, ਪੱਕਾ ਕਰ ਦਿਓ।",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "ਹਾਂ ਜੀ, ਪੱਕਾ ਜੀ।",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  }
+ ],
+ "lines": {
+  "Namaste, this is Bolo Arzi. One important thing first: we never ask for an OTP, PIN or money. Now, in your own words, tell me what happened.": "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ, ਇਹ ਬੋਲੋ ਅਰਜ਼ੀ ਹੈ। ਪਹਿਲਾਂ ਇੱਕ ਜ਼ਰੂਰੀ ਗੱਲ: ਅਸੀਂ ਕਦੇ ਵੀ OTP, PIN ਜਾਂ ਪੈਸੇ ਨਹੀਂ ਮੰਗਦੇ। ਹੁਣ ਤੁਸੀਂ ਆਪਣੇ ਸ਼ਬਦਾਂ ਵਿੱਚ ਦੱਸੋ, ਕੀ ਹੋਇਆ ਹੈ ਜੀ?",
+  "Oh, I am sorry to hear that. Do not worry, we will make the letter together right now.": "ਹਾਏ, ਇਹ ਸੁਣ ਕੇ ਮੈਨੂੰ ਬਹੁਤ ਦੁੱਖ ਹੋਇਆ ਜੀ। ਤੁਸੀਂ ਫ਼ਿਕਰ ਨਾ ਕਰੋ, ਅਸੀਂ ਹੁਣੇ ਹੀ ਮਿਲ ਕੇ ਅਰਜ਼ੀ ਲਿਖ ਲੈਂਦੇ ਹਾਂ।",
+  "The most urgent thing first: call 1930 and tell your bank right away. Have you already told the bank?": "ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਜ਼ਰੂਰੀ ਗੱਲ ਇਹ ਹੈ ਜੀ: 1930 'ਤੇ ਫ਼ੋਨ ਕਰੋ ਤੇ ਆਪਣੇ ਬੈਂਕ ਨੂੰ ਫੌਰਨ ਦੱਸੋ। ਕੀ ਤੁਸੀਂ ਬੈਂਕ ਨੂੰ ਪਹਿਲਾਂ ਹੀ ਦੱਸ ਦਿੱਤਾ ਹੈ?",
+  "You did the right thing. I have noted the time.": "ਚੰਗਾ ਕੀਤਾ ਜੀ, ਮੈਂ ਸਮਾਂ ਨੋਟ ਕਰ ਲਿਆ ਹੈ।",
+  "Now two small questions. Did you tell anyone an OTP or PIN, or tap a link on your phone?": "ਹੁਣ ਮੈਨੂੰ ਦੋ ਛੋਟੀਆਂ ਜਿਹੀਆਂ ਗੱਲਾਂ ਦੱਸੋ ਜੀ। ਕੀ ਤੁਸੀਂ ਕਿਸੇ ਨੂੰ ਆਪਣਾ OTP ਜਾਂ PIN ਦੱਸਿਆ ਸੀ, ਜਾਂ ਫ਼ੋਨ 'ਤੇ ਕੋਈ ਲਿੰਕ ਨੱਪਿਆ ਸੀ?",
+  "That is good.": "ਚੰਗੀ ਗੱਲ ਹੈ ਜੀ।",
+  "For the letter, what is your full name?": "ਹੁਣ ਮੈਨੂੰ ਚਿੱਠੀ ਲਈ ਆਪਣਾ ਪੂਰਾ ਨਾਮ ਦੱਸੋ ਜੀ?",
+  "Thank you, ਮਨਪ੍ਰੀਤ ਕੌਰ. Which bank is your account in?": "ਧੰਨਵਾਦ, ਮਨਪ੍ਰੀਤ ਕੌਰ ਜੀ। ਤੁਹਾਡਾ ਖਾਤਾ ਕਿਹੜੇ ਬੈਂਕ ਵਿੱਚ ਹੈ ਜੀ?",
+  "Okay, Canara Bank. Which branch is the account in? Just say the place.": "ਚੰਗੀ ਗੱਲ ਹੈ, ਕੈਨਰਾ ਬੈਂਕ। ਤੁਹਾਡਾ ਖਾਤਾ ਕਿਹੜੀ ਬ੍ਰਾਂਚ ਵਿੱਚ ਹੈ ਜੀ? ਬੱਸ ਉਸ ਜਗ੍ਹਾ ਦਾ ਨਾਮ ਦੱਸੋ।",
+  "Now tell me only the last four digits of your account number, not the full number.": "ਚੰਗਾ ਜੀ, ਹੁਣ ਤੁਸੀਂ ਮੈਨੂੰ ਆਪਣੇ ਖਾਤੇ ਦੇ ਨੰਬਰ ਦੇ ਸਿਰਫ਼ ਆਖ਼ਰੀ 4 ਅੰਕ ਦੱਸੋ, ਪੂਰਾ ਨੰਬਰ ਨਹੀਂ।",
+  "Sorry, I could not hear that properly. Could you say it once more?": "ਮਾਫ਼ ਕਰਿਓ ਜੀ, ਮੈਨੂੰ ਤੁਹਾਡੀ ਗੱਲ ਠੀਕ ਤਰ੍ਹਾਂ ਸੁਣਾਈ ਨਹੀਂ ਦਿੱਤੀ। ਕੀ ਤੁਸੀਂ ਇਹ ਗੱਲ ਦੁਬਾਰਾ ਕਹਿ ਸਕਦੇ ਹੋ ਜੀ?",
+  "Please speak a little slowly and clearly.": "ਕਿਰਪਾ ਕਰਕੇ ਥੋੜ੍ਹਾ ਹੌਲੀ ਅਤੇ ਸਾਫ਼-ਸਾਫ਼ ਬੋਲੋ ਜੀ।",
+  "1 6, 9 1. Is that right?": "ਅੱਛਾ ਜੀ, 1, 6, 9, 1। ਕੀ ਇਹ ਠੀਕ ਹੈ ਜੀ?",
+  "And on which day was the money taken?": "ਅਤੇ ਕਿਹੜੇ ਦਿਨ ਪੈਸੇ ਕੱਢੇ ਗਏ ਸਨ ਜੀ?",
+  "30 November, that is today. Is that right?": "੩੦ ਨਵੰਬਰ, ਯਾਨੀ ਕਿ ਅੱਜ। ਕੀ ਇਹ ਠੀਕ ਹੈ ਜੀ?",
+  "Okay.": "ਚੰਗਾ ਜੀ।",
+  "29 November, that is yesterday. Is that right?": "29 ਨਵੰਬਰ, ਯਾਨੀ ਕੱਲ੍ਹ। ਕੀ ਇਹ ਠੀਕ ਹੈ?",
+  "8,000 rupees. Is that right?": "8,000 ਰੁਪਏ। ਕੀ ਇਹ ਠੀਕ ਹੈ ਜੀ?",
+  "Your letter is ready. I will now read it to you line by line. Say \"okay\" if a line is right, or tell me the correct detail.": "ਤੁਹਾਡੀ ਅਰਜ਼ੀ ਤਿਆਰ ਹੈ ਜੀ। ਮੈਂ ਹੁਣ ਤੁਹਾਨੂੰ ਇੱਕ-ਇੱਕ ਲਾਈਨ ਕਰਕੇ ਪੜ੍ਹ ਕੇ ਸੁਣਾਉਂਦੀ ਹਾਂ। ਜੇ ਲਾਈਨ ਠੀਕ ਹੈ ਤਾਂ \"ਠੀਕ ਹੈ\" ਕਹੋ, ਜਾਂ ਫਿਰ ਮੈਨੂੰ ਸਹੀ ਗੱਲ ਦੱਸੋ।",
+  "This letter is to the Branch Manager of Canara Bank, ਖੰਨਾ branch.": "ਇਹ ਖ਼ਤ ਕੈਨੇਰਾ ਬੈਂਕ, ਖੰਨਾ ਬ੍ਰਾਂਚ ਦੇ ਬ੍ਰਾਂਚ ਮੈਨੇਜਰ ਜੀ ਨੂੰ ਹੈ।",
+  "My name is ਮਨਪ੍ਰੀਤ ਕੌਰ. The last four digits of my account are 1 6, 9 1.": "ਮੇਰਾ ਨਾਮ ਮਨਪ੍ਰੀਤ ਕੌਰ ਹੈ ਜੀ। ਮੇਰੇ ਖਾਤੇ ਦੇ ਆਖਰੀ ਚਾਰ ਅੰਕ 1 6, 9 1 ਹਨ ਜੀ।",
+  "On 29 November, 8,000 rupees were taken from my account. I did not make this transaction.": "29 ਨਵੰਬਰ ਨੂੰ, ਮੇਰੇ ਖਾਤੇ ਵਿੱਚੋਂ 8,000 ਰੁਪਏ ਕੱਢ ਲਏ ਗਏ ਹਨ। ਮੈਂ ਇਹ ਲੈਣ-ਦੇਣ ਨਹੀਂ ਕੀਤਾ ਹੈ।",
+  "I did not tell anyone an OTP or PIN, and I did not tap any link.": "ਮੈਂ ਕਿਸੇ ਨੂੰ ਵੀ ਕੋਈ OTP ਜਾਂ PIN ਨਹੀਂ ਦੱਸਿਆ, ਅਤੇ ਨਾ ਹੀ ਮੈਂ ਕਿਸੇ ਲਿੰਕ ਉੱਤੇ ਕਲਿੱਕ ਕੀਤਾ।",
+  "I have already told the bank about this. That was noted on 30 November, at 10:30 am.": "ਮੈਂ ਇਸ ਬਾਰੇ ਬੈਂਕ ਨੂੰ ਪਹਿਲਾਂ ਹੀ ਦੱਸ ਦਿੱਤਾ ਹੈ। ਇਹ 30 November ਨੂੰ, ਸਵੇਰੇ 10:30 ਵਜੇ ਦਰਜ ਕੀਤਾ ਗਿਆ ਸੀ।",
+  "What should I change? Just tell me the correct detail.": "ਅੱਛਾ ਜੀ, ਫਿਰ ਮੈਨੂੰ ਕੀ ਬਦਲਣਾ ਚਾਹੀਦਾ ਹੈ? ਤੁਸੀਂ ਸਹੀ ਗੱਲ ਦੱਸੋ।",
+  "Sorry, I did not catch that. Tell me the correct detail for what is wrong.": "ਮਾਫ਼ ਕਰਿਓ ਜੀ, ਮੈਨੂੰ ਤੁਹਾਡੀ ਗੱਲ ਸਮਝ ਨਹੀਂ ਆਈ। ਕਿਰਪਾ ਕਰਕੇ ਦੱਸੋ ਕਿ ਕੀ ਗ਼ਲਤ ਹੋਇਆ ਹੈ।",
+  "Okay, we will keep this line as it is.": "ਹਾਏ ਰੱਬਾ! ਠੀਕ ਹੈ ਜੀ, ਅਸੀਂ ਇਸ ਗੱਲ ਨੂੰ ਇੱਦਾਂ ਹੀ ਰੱਖਾਂਗੇ।",
+  "Under the RBI rules of 2017, please return 8,000 rupees within ten working days, stop any more debits, and give me a written acknowledgement.": "RBI ਦੇ 2017 ਦੇ ਨਿਯਮਾਂ ਮੁਤਾਬਕ, ਕਿਰਪਾ ਕਰਕੇ 10 ਕੰਮਕਾਜੀ ਦਿਨਾਂ ਦੇ ਅੰਦਰ ਮੇਰੇ 8,000 ਰੁਪਏ ਵਾਪਸ ਕਰੋ, ਹੋਰ ਪੈਸੇ ਕੱਟਣ ਤੋਂ ਰੋਕੋ, ਅਤੇ ਮੈਨੂੰ ਲਿਖਤੀ ਰੂਪ ਵਿੱਚ ਜਾਣਕਾਰੀ ਦਿਓ।",
+  "That is the whole letter. There is space at the bottom for your thumbprint or signature. Shall I make it final?": "ਲਓ ਜੀ, ਇਹ ਪੂਰੀ ਚਿੱਠੀ ਲਿਖ ਦਿੱਤੀ ਹੈ। ਹੇਠਾਂ ਤੁਹਾਡੇ ਅੰਗੂਠੇ ਜਾਂ ਦਸਤਖਤ ਲਈ ਜਗ੍ਹਾ ਹੈ, ਕੀ ਮੈਂ ਇਸਨੂੰ ਪੱਕਾ ਕਰ ਦਵਾਂ?",
+  "To make it final, just say \"yes\".": "ਠੀਕ ਹੈ ਜੀ, ਬੱਸ ਇੱਕ ਵਾਰ 'ਹਾਂ' ਕਹਿ ਦਿਓ।",
+  "Done! Your letter is final. Note down the print code: 3 5 5, 2 3 6.": "ਠੀਕ ਹੈ ਜੀ! ਤੁਹਾਡੀ ਚਿੱਠੀ ਤਿਆਰ ਹੋ ਗਈ ਹੈ। ਇਹ ਕੋਡ ਲਿਖ ਲਵੋ: 3 5 5, 2 3 6.",
+  "Give this code at any print shop or CSC. Then add your thumbprint or signature and hand the letter to the bank.": "ਇਹ ਕੋਡ ਕਿਸੇ ਵੀ ਪ੍ਰਿੰਟ ਦੀ ਦੁਕਾਨ ਜਾਂ CSC 'ਤੇ ਦੇ ਦਿਓ। ਫਿਰ ਆਪਣਾ ਅੰਗੂਠਾ ਜਾਂ ਦਸਤਖਤ ਕਰਕੇ ਇਹ ਚਿੱਠੀ ਬੈਂਕ ਵਿੱਚ ਜਮ੍ਹਾਂ ਕਰਵਾ ਦਿਓ।",
+  "By the rules, the bank should return the money by 11 December. If it is not resolved in thirty days, go to the RBI Ombudsman.": "ਨਿਯਮਾਂ ਅਨੁਸਾਰ, ਬੈਂਕ ਨੂੰ 11 ਦਸੰਬਰ ਤੱਕ ਪੈਸੇ ਵਾਪਸ ਕਰਨੇ ਚਾਹੀਦੇ ਹਨ। ਜੇ 30 ਦਿਨਾਂ ਵਿੱਚ ਹੱਲ ਨਾ ਹੋਵੇ, ਤਾਂ RBI ਓਮਬਡਸਮੈਨ ਕੋਲ ਜਾਣਾ।",
+  "We cannot promise the money will come back, but your letter is correct, and on time. Take care.": "ਅਸੀਂ ਪੈਸੇ ਵਾਪਸ ਆਉਣ ਦਾ ਵਾਅਦਾ ਤਾਂ ਨਹੀਂ ਕਰ ਸਕਦੇ, ਪਰ ਤੁਹਾਡੀ ਚਿੱਠੀ ਬਿਲਕੁਲ ਸਹੀ ਹੈ ਅਤੇ ਸਮੇਂ ਸਿਰ ਹੈ। ਆਪਣਾ ਖਿਆਲ ਰੱਖਣਾ।"
+ },
+ "expect": {
+  "bank": "Canara Bank",
+  "last4": "1691",
+  "debitDate": "2026-11-29",
+  "amount": 8000
+ }
+}

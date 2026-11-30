@@ -1,0 +1,30 @@
+{
+ "bn": {
+  "caller": "Sunita Ghosh",
+  "from": "Bolpur"
+ },
+ "ta": {
+  "caller": "Meena Subramanian",
+  "from": "Tiruvannamalai"
+ },
+ "te": {
+  "caller": "Sunitha Rao",
+  "from": "Tenali"
+ },
+ "mr": {
+  "caller": "Sunita Deshmukh",
+  "from": "Chiplun"
+ },
+ "gu": {
+  "caller": "Manjula Patel",
+  "from": "Palanpur"
+ },
+ "ml": {
+  "caller": "Sunitha Nair",
+  "from": "Pala"
+ },
+ "pa": {
+  "caller": "Manpreet Kaur",
+  "from": "Khanna"
+ }
+}

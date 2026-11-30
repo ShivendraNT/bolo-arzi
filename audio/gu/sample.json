@@ -1,0 +1,250 @@
+{
+ "caller": "Manjula Patel",
+ "from": "Palanpur",
+ "start": "2026-11-30T05:00:00.000Z",
+ "rng": 0.45440032083059134,
+ "turns": [
+  {
+   "text": "નમસ્તે, મારા ખાતામાંથી 4500 રૂપિયા કપાઈ ગયા છે, મેં કોઈને OTP કે PIN નથી આપ્યો.",
+   "ai": null
+  },
+  {
+   "text": "જુઓ, ગઇકાલે મારા ખાતામાંથી 4500 રૂપિયા કપાઇ ગયા, મેં કોઈને કંઈ નથી આપ્યું.",
+   "ai": {
+    "answer": null,
+    "unclear": false,
+    "facts": {
+     "complaint": "unauthorised_debit",
+     "debitDate": "2026-11-29",
+     "amount": 4500,
+     "otpShared": false,
+     "clickedLink": false
+    }
+   }
+  },
+  {
+   "text": "હા, મેં પાલનપુરની બ્રાન્ચમાં ફોન કરી દીધો છે, પણ મને બહુ ચિંતા થાય છે.",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {
+     "branch": "Palanpur",
+     "branchLocal": "પાલનપુર",
+     "toldBank": true
+    }
+   }
+  },
+  {
+   "text": "ના, મેં કોઈને કંઈ નથી આપ્યું અને કોઈ લિંક પણ નથી ખોલી.",
+   "ai": {
+    "answer": "no",
+    "unclear": false,
+    "facts": {
+     "otpShared": false,
+     "clickedLink": false
+    }
+   }
+  },
+  {
+   "text": "મારું નામ મંજુલા પટેલ છે, મારા ખાતામાંથી 4500 રૂપિયા કપાઈ ગયા છે.",
+   "ai": {
+    "answer": null,
+    "unclear": false,
+    "facts": {
+     "complaint": "unauthorised_debit",
+     "name": "Manjula Patel",
+     "nameLocal": "મંજુલા પટેલ",
+     "amount": 4500
+    }
+   }
+  },
+  {
+   "text": "મારું ખાતું યુનિયન બેંક ઓફ ઈન્ડિયામાં છે.",
+   "ai": {
+    "answer": null,
+    "unclear": false,
+    "facts": {
+     "bank": "Union Bank of India"
+    }
+   }
+  },
+  {
+   "text": "પાલનપુરમાં છે.",
+   "ai": {
+    "answer": null,
+    "unclear": false,
+    "facts": {
+     "branch": "Palanpur",
+     "branchLocal": "પાલનપુરમાં"
+    }
+   }
+  },
+  {
+   "text": "જરા થોભો, મારે મારી પાસબુક શોધવી પડશે.",
+   "ai": {
+    "answer": null,
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "હું પાસબુક શોધું છું, જરા ઉભા રહો.",
+   "ai": {
+    "answer": null,
+    "unclear": true,
+    "facts": {}
+   }
+  },
+  {
+   "text": "હા, મારા ખાતામાંથી 4500 રૂપિયા કપાઈ ગયા છે, મેં કોઈને OTP નથી આપ્યો.",
+   "ai": null
+  },
+  {
+   "text": "હા, મારા ખાતાના છેલ્લા ચાર આંકડા 1576 છે.",
+   "ai": {
+    "answer": null,
+    "unclear": false,
+    "facts": {
+     "last4": "1576"
+    }
+   }
+  },
+  {
+   "text": "હા, બરાબર છે.",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "હા, ગઈકાલે જ કપાયા છે, 29 તારીખે.",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "હા, બરાબર છે, એટલા જ કપાયા છે.",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "હા, બરાબર છે, આગળ વાંચો.",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "હા, બરાબર છે.",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "હા, બરાબર છે.",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "હા, એ સાચું છે, મેં કોઈને કંઈ નથી આપ્યું.",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {
+     "otpShared": false,
+     "clickedLink": false
+    }
+   }
+  },
+  {
+   "text": "હા, એ બધું સાચું છે, તમે હવે આ લેટર ફાઈનલ કરી દો.",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "હા, બસ આટલું જ જોઈએ છે, જલ્દી કરી આપો.",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "હા, બસ આને ફાઈનલ કરી દો, મારે મારા પૈસા જલ્દી પાછા જોઈએ છે.",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "હા, બસ આને ફાઈનલ કરી દો, મારા પૈસા જલ્દી પાછા આવી જાય એવું કંઈક કરો.",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "હા, ફાઈનલ કરો.",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  }
+ ],
+ "lines": {
+  "Namaste, this is Bolo Arzi. One important thing first: we never ask for an OTP, PIN or money. Now, in your own words, tell me what happened.": "નમસ્તે, આ બોલો અરજી છે. એક જરૂરી વાત પહેલાં: અમે ક્યારેય OTP, PIN કે પૈસા નથી માંગતા. હવે તમે તમારી પોતાની ભાષામાં મને કહો કે શું થયું છે?",
+  "Stop, stop! Do not tell this number to anyone, not even us. We never ask for an OTP, PIN or card number.": "રોકાઈ જાઓ, રોકાઈ જાઓ! આ નંબર કોઈને નહીં કહેતા, અમને પણ નહીં. અમે ક્યારેય OTP, PIN કે કાર્ડનો નંબર પૂછતા નથી.",
+  "Tell me, what happened?": "મને જણાવો, શું થયું?",
+  "Oh, I am sorry to hear that. Do not worry, we will make the letter together right now.": "અરે, આ સાંભળીને મને બહુ દુઃખ થયું. ચિંતા ન કરો, આપણે અત્યારે જ ભેગા મળીને અરજી બનાવીશું.",
+  "The most urgent thing first: call 1930 and tell your bank right away. Have you already told the bank?": "સૌથી પહેલું કામ: તરત જ 1930 પર ફોન કરો અને તમારી બેંકને પણ જણાવી દો. શું તમે બેંકને વાત કરી દીધી છે?",
+  "You did the right thing. I have noted the time.": "અરે, તમે ખૂબ જ સરસ કામ કર્યું, મેં સમય નોંધી લીધો છે.",
+  "Now two small questions. Did you tell anyone an OTP or PIN, or tap a link on your phone?": "હવે બે નાની વાત પૂછું? શું તમે કોઈને OTP કે PIN જણાવ્યો હતો, કે પછી તમારા ફોનમાં કોઈ લિંક પર ક્લિક કર્યું હતું?",
+  "That is good.": "એ બહુ સારું કહેવાય.",
+  "For the letter, what is your full name?": "અરજી માટે, તમારુંૂરું નામ શું છે?",
+  "Thank you, મંજુલા પટેલ. Which bank is your account in?": "આભાર, મંજુલા પટેલ. તમારું ખાતું કઈ બેંકમાં છે?",
+  "Okay, Union Bank of India. Which branch is the account in? Just say the place.": "અચ્છા, યુનિયન બેંક ઓફ ઈન્ડિયા. તમારું ખાતું કઈ જગ્યાની બેંકમાં છે? ખાલી જગ્યાનું નામ જણાવો.",
+  "Now tell me only the last four digits of your account number, not the full number.": "હવે તમે મને તમારા ખાતાના માત્ર છેલ્લા ચાર આંકડા જ કહો, આખો નંબર નહીં.",
+  "Sorry, I could not hear that properly. Could you say it once more?": "માફ કરજો, મને બરાબર સાંભળ્યું નહીં. તમે ફરીથી એકવાર કહેશો?",
+  "Please speak a little slowly and clearly.": "ભલે બેન, હું થોડી ધીમે અને સ્પષ્ટ વાત કરું છું.",
+  "1 5, 7 6. Is that right?": "૧૫૭૬. બરાબર ને બેન?",
+  "29 November, that is yesterday. Is that right?": "ઓહો, 29 નવેમ્બર, એટલે કે ગઈકાલે જ. બરાબર ને?",
+  "4,500 rupees. Is that right?": "૪,૫૦૦ રૂપિયા. શું આ બરાબર છે?",
+  "Your letter is ready. I will now read it to you line by line. Say \"okay\" if a line is right, or tell me the correct detail.": "બરાબર છે. હવે હું તમને આ અરજી એક એક લીટી વાંચીને સંભળાવું છું. જો બધું સાચું હોય તો 'હું' કે 'ઠીક છે' કહેજો, અને જો કશું ખોટું હોય તો મને જણાવજો.",
+  "This letter is to the Branch Manager of Union Bank of India, પાલનપુરમાં branch.": "આ પત્ર યુનિયન બેંક ઓફ ઈન્ડિયાના બ્રાન્ચ મેનેજર સાહેબ જોગ છે, પાલનપુર બ્રાન્ચ.",
+  "My name is મંજુલા પટેલ. The last four digits of my account are 1 5, 7 6.": "મારું નામ મંજુલા પટેલ છે. મારા ખાતાના છેલ્લા ચાર આંકડા 1 5, 7 6 છે.",
+  "On 29 November, 4,500 rupees were taken from my account. I did not make this transaction.": "29 નવેમ્બરે મારા ખાતામાંથી 4,500 રૂપિયા ઉપડી ગયા છે. આ લેવડદેવડ મેં કરી નથી.",
+  "I did not tell anyone an OTP or PIN, and I did not tap any link.": "મેં કોઈને પણ OTP કે PIN નથી આપ્યો, અને મેં કોઈ લિંક પર પણ ક્લિક નથી કર્યું.",
+  "I have already told the bank about this. That was noted on 30 November, at 10:30 am.": "મેં આ બાબતે બેંકને પહેલેથી જ જણાવી દીધું છે. એ વાતની નોંધ 30 નવેમ્બરે સવારે 10:30 વાગ્યે કરવામાં આવી હતી.",
+  "Under the RBI rules of 2017, please return 4,500 rupees within ten working days, stop any more debits, and give me a written acknowledgement.": "RBI ના ૨૦૧૭ ના નિયમો મુજબ, દસ કામકાજના દિવસોમાં મારા ૪,૫૦૦ રૂપિયા પાછા આપો, બીજા પૈસા કપાવવાના બંધ કરો, અને મને એક લેખિત પહોંચ આપો.",
+  "That is the whole letter. There is space at the bottom for your thumbprint or signature. Shall I make it final?": "બૂક, આખો કાગળ પૂરો થઈ ગયો છે. નીચે તમારા અંગૂઠાનીા નિશાન કે સહી માટે જગ્યા છે. હું આને હવે પાક્કું કરી દઉં?",
+  "To make it final, just say \"yes\".": "આને પાકું કરવા માટે, બસ 'હા' કહોજી.",
+  "Done! Your letter is final. Note down the print code: 5 0 8, 9 6 0.": "લ્યો ભાઈ, તમારો કાગળ તૈયાર છે. આ પ્રિન્ટ કોડ નોંધી લો: 5 0 8, 9 6 0.",
+  "Give this code at any print shop or CSC. Then add your thumbprint or signature and hand the letter to the bank.": "આ કોડ કોઈ પણ પ્રિન્ટની દુકાને કે CSC પર આપજો. પછી અંગૂઠો લગાવી કે સહી કરીને આ કાગળ બેંકમાં આપી દેજો.",
+  "By the rules, the bank should return the money by 11 December. If it is not resolved in thirty days, go to the RBI Ombudsman.": "નિયમ પ્રમાણે, બેંકે 11 ડિસેમ્બર સુધીમાં પૈસા પાછા આપવા પડશે. જો ત્રીસ દિવસમાં કામ ના થાય, તો RBI ઓમ્બડ્સમન પાસે જજો.",
+  "We cannot promise the money will come back, but your letter is correct, and on time. Take care.": "પૈસા પાછા આવશે જ એવી ખાતરી અમે ના આપી શકીએ, પણ તમારો કાગળ સાચો છે અને સમયસર છે. તમારું ધ્યાન રાખજો."
+ },
+ "expect": {
+  "bank": "Union Bank of India",
+  "last4": "1576",
+  "debitDate": "2026-11-29",
+  "amount": 4500
+ }
+}
