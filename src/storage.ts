@@ -13,6 +13,8 @@ export type PrintRecord = {
   approvedAt: string;
   units: LetterUnit[];
   seal: string;
+  /** The language the letter was read back in. */
+  langName?: string;
 };
 
 function get<T>(key: string): T | null {

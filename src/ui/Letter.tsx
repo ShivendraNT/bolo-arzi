@@ -2,30 +2,37 @@ import { useEffect, useRef, useState } from 'react';
 import QRCode from 'qrcode';
 import type { LetterUnit } from '../engine/letter';
 import { signatureBlock } from '../engine/letter';
-import { dateEn, timeEn } from '../engine/words';
+import { dateEn, timeEn } from '../engine/dates';
 import type { CaseData } from '../engine/types';
+
+const scrollMode = (): ScrollBehavior => (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 
 type Props = {
   units: LetterUnit[];
   data: CaseData;
   letterDate: string;
-  /** Index of the paragraph being read aloud, if any. */
+  /** Index of the paragraph being read aloud, if any, and the words she hears for it. */
   reading?: number | null;
+  readingText?: string;
+  /** The language it was read back in. */
+  langName?: string;
   approvedAt?: string;
   code?: string;
   seal?: string;
   print?: boolean;
 };
 
-export function Letter({ units, data, letterDate, reading = null, approvedAt, code, seal, print = false }: Props) {
+export function Letter({ units, data, letterDate, reading = null, readingText, approvedAt, code, seal, print = false, langName = 'Hindi' }: Props) {
   const [qr, setQr] = useState<string>('');
   const activeRef = useRef<HTMLDivElement | null>(null);
   const stampRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
-    if (!print && reading !== null) activeRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    // On a phone the call screen already shows the line being read, so it stays in view.
+    if (!print && reading !== null && window.matchMedia?.('(min-width: 640px)').matches)
+      activeRef.current?.scrollIntoView({ behavior: scrollMode(), block: 'center' });
   }, [reading, print]);
   useEffect(() => {
-    if (!print && approvedAt) stampRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (!print && approvedAt) stampRef.current?.scrollIntoView({ behavior: scrollMode(), block: 'center' });
   }, [approvedAt, print]);
   useEffect(() => {
     if (!code || !seal || !approvedAt) return setQr('');
@@ -39,7 +46,7 @@ export function Letter({ units, data, letterDate, reading = null, approvedAt, co
   return (
     <article
       className={`print-sheet relative bg-white font-serif text-[15px] leading-relaxed text-ink ${
-        print ? 'mx-auto w-full max-w-[210mm] border border-line p-10 shadow-sm' : 'rounded-xl border border-line p-6 shadow-sm'
+        print ? 'mx-auto w-full max-w-[210mm] border border-line p-5 shadow-sm sm:p-10' : 'rounded-xl border border-line p-4 shadow-sm sm:p-6'
       }`}
       aria-label="Application letter"
     >
@@ -55,9 +62,9 @@ export function Letter({ units, data, letterDate, reading = null, approvedAt, co
           >
             {u.en}
             {active && !print && (
-              <p className="fadein mt-1 font-hi text-sm text-ink-2">
+              <p className="fadein mt-1 font-loc text-sm text-ink-2" dir="auto">
                 <span aria-hidden>🔊 </span>
-                {u.hi}
+                {readingText ?? u.text}
               </p>
             )}
           </div>
@@ -68,7 +75,7 @@ export function Letter({ units, data, letterDate, reading = null, approvedAt, co
         <div ref={stampRef} className="mt-6 flex items-center gap-4 rounded-lg border-2 border-green/70 bg-green/5 p-3 font-sans text-sm text-green" data-testid="stamp">
           {qr && <img src={qr} alt="Approval reference QR code" className="h-20 w-20" />}
           <div>
-            <p className="font-semibold">✓ Read back to the customer in Hindi and approved by voice</p>
+            <p className="font-semibold">✓ Read back to the customer in {langName} and approved by voice</p>
             <p>
               {dateEn(letterDate)}, {timeEn(approved)} · Print code <b className="tracking-widest">{code}</b>
             </p>

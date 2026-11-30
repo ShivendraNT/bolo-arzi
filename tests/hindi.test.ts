@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import {
-  containsSecret, digitsInPairs, digitsSpoken, dropNegated, hindiNumberWords, isYesAlone, parseAmount, parseDigits, parseYesNo,
-} from '../src/engine/hindi';
+import { HI } from '../src/engine/lang/hi';
+import { digitsInPairs, digitsSpoken, parser } from '../src/engine/parse';
+
+const P = parser(HI);
+const { amount: parseAmount, digits: parseDigits, yesNo: parseYesNo, isYesAlone, dropNegated } = P;
+const containsSecret = (t: string, o?: { allowLongDigits?: boolean }) => P.secret(t, o);
+const hindiNumberWords = HI.numberWords;
 
 describe('amounts', () => {
   it.each([
@@ -65,8 +69,8 @@ describe('spoken output', () => {
     expect(hindiNumberWords(28)).toBe('अट्ठाईस');
   });
   it('digits in pairs and codes', () => {
-    expect(digitsInPairs('4271')).toBe('चार दो, सात एक');
-    expect(digitsSpoken('472915')).toBe('चार सात दो, नौ एक पाँच');
+    expect(digitsInPairs('4271', HI)).toBe('चार दो, सात एक');
+    expect(digitsSpoken('472915', HI)).toBe('चार सात दो, नौ एक पाँच');
   });
 });
 

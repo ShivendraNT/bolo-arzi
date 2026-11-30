@@ -1,0 +1,228 @@
+{
+ "caller": "Sunitha Rao",
+ "from": "Tenali",
+ "start": "2026-11-30T05:00:00.000Z",
+ "rng": 0.6826878067301209,
+ "turns": [
+  {
+   "text": "నమస్తే అండీ, నా అకౌంట్ నుంచి నిన్న ఎనిమిది వేల రూపాయలు కట్ అయ్యాయి. నేను ఎవరికీ OTP గానీ, పిన్ గానీ చెప్పలేదు, చాలా కంగారుగా ఉంది.",
+   "ai": {
+    "answer": null,
+    "unclear": false,
+    "facts": {
+     "complaint": "unauthorised_debit",
+     "debitDate": "2026-11-29",
+     "amount": 8000,
+     "otpShared": false
+    }
+   }
+  },
+  {
+   "text": "అవును, నిన్నే బ్యాంకుకి ఫోన్ చేశాను అండీ. వాళ్లు ఏమంటారో అని చాలా భయంగా ఉంది.",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {
+     "toldBank": true
+    }
+   }
+  },
+  {
+   "text": "లేదు అండీ, నేను ఎవరికీ OTP చెప్పలేదు, ఏ లింక్ కూడా నొక్కలేదు.",
+   "ai": {
+    "answer": "no",
+    "unclear": false,
+    "facts": {
+     "otpShared": false,
+     "clickedLink": false
+    }
+   }
+  },
+  {
+   "text": "నా పేరు సునీత రావు అండీ.",
+   "ai": {
+    "answer": null,
+    "unclear": false,
+    "facts": {
+     "name": "Sunitha Rao",
+     "nameLocal": "సునీత రావు"
+    }
+   }
+  },
+  {
+   "text": "నాది తెనాలిలోని ఇండియన్ బ్యాంకు అండీ. నా ఖాతా నుంచి నిన్న ఎనిమిది వేలు కట్ అయ్యాయి, అదే నా ప్రాబ్లం.",
+   "ai": {
+    "answer": null,
+    "unclear": false,
+    "facts": {
+     "bank": "Indian Bank",
+     "branch": "Tenali",
+     "branchLocal": "తెనాలి",
+     "debitDate": "2026-11-29",
+     "amount": 8000
+    }
+   }
+  },
+  {
+   "text": "ఒక్క నిమిషం అండీ, నా పాస్‌బుక్ ఎక్కడుందో చూడాలి, వెతికి చెప్తాను.",
+   "ai": {
+    "answer": null,
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "సారీ అండీ, పాస్‌బుక్ కోసం వెతుకుతున్నాను, ఒక్క నిమిషం ఆగండి.",
+   "ai": {
+    "answer": null,
+    "unclear": true,
+    "facts": {}
+   }
+  },
+  {
+   "text": "దొరికింది అండీ, ఆ నంబర్ 7452.",
+   "ai": {
+    "answer": null,
+    "unclear": false,
+    "facts": {
+     "last4": "7452"
+    }
+   }
+  },
+  {
+   "text": "అవునండి, అదే. నా అకౌంట్ నుంచి డబ్బులు ఈరోజు కట్ అయ్యాయి.",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {
+     "complaint": "unauthorised_debit",
+     "debitDate": "2026-11-30"
+    }
+   }
+  },
+  {
+   "text": "అయ్యో, అవునండి. నిన్న 29వ తేదీనే కట్ అయ్యాయి, పొరపాటున ఈరోజు అని చెప్పాను.",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {
+     "debitDate": "2026-11-29"
+    }
+   }
+  },
+  {
+   "text": "అవునండి, కరెక్టే. ఎనిమిది వేలు కట్ అయ్యాయి.",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {
+     "amount": 8000
+    }
+   }
+  },
+  {
+   "text": "సరే అండి, అలాగే.",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "సరే, అంతా కరెక్టేనండి.",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "అవునండి, కరెక్టే. నిన్ననే నా అకౌంట్ నుంచి ఆ డబ్బులు కట్ అయ్యాయి.",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "అవునండి, నేను ఎవరికీ ఏమీ చెప్పలేదు, ఏ లింక్ కూడా ఓపెన్ చేయలేదు.",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {
+     "otpShared": false,
+     "clickedLink": false
+    }
+   }
+  },
+  {
+   "text": "అవునండి, నేను అప్పుడే ఫోన్ చేసి చెప్పాను.",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {
+     "toldBank": true
+    }
+   }
+  },
+  {
+   "text": "అవునండి, అలాగే చేయండి. నా డబ్బులు నాకు త్వరగా వచ్చేలా చూడండి.",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "సరేనండి, ఖరారు చేయండి. నా డబ్బులు నాకు వస్తే చాలు.",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  },
+  {
+   "text": "అవును, ఖరారు చేయండి.",
+   "ai": {
+    "answer": "yes",
+    "unclear": false,
+    "facts": {}
+   }
+  }
+ ],
+ "lines": {
+  "Namaste, this is Bolo Arzi. One important thing first: we never ask for an OTP, PIN or money. Now, in your own words, tell me what happened.": "నమస్తే, ఇది బోలో అర్జీ. ముందుగా ఒక ముఖ్యమైన విషయం: మేము ఎప్పుడూ OTP, PIN లేదా డబ్బు అడగము. ఇప్పుడు, మీ మాటల్లో ఏం జరిగిందో నాకు చెప్పండి.",
+  "Oh, I am sorry to hear that. Do not worry, we will make the letter together right now.": "అయ్యో, వినడానికి చాలా బాధగా ఉంది అండీ. మీరు అస్సలు కంగారుపడకండి, మనం ఇప్పుడే కలిపి ఒక లేఖ రాద్దాం.",
+  "The most urgent thing first: call 1930 and tell your bank right away. Have you already told the bank?": "అన్నిటికంటే ముఖ్యం ఏంటంటే, వెంటనే 1930 నంబర్‌కు ఫోన్ చేసి మీ బ్యాంకు వారికి చెప్పండి. మీరు ఇప్పటికే బ్యాంకు వారికి చెప్పారా?",
+  "You did the right thing. I have noted the time.": "అయ్యో, మీరు చాలా మంచిపని చేశారు అండీ. నేను ఆ సమయం రాసుకున్నాను.",
+  "Now two small questions. Did you tell anyone an OTP or PIN, or tap a link on your phone?": "ఇప్పుడు చిన్న విషయాలు అడుగుతాను, చెప్పండి. మీరు ఎవరికైనా OTP లేదా PIN చెప్పారు కదా, లేక మీ ఫోన్ లో ఏదైనా లింక్ నొక్కారా?",
+  "That is good.": "అది మంచిది అండీ.",
+  "For the letter, what is your full name?": "ఇప్పుడు ఆ ఉత్తరం కోసం, మీ పూర్తి పేరు ఏమిటి?",
+  "Thank you, సునీత రావు. Which bank is your account in?": "ధన్యవాదాలండీ సునీత రావు గారు. మీ ఖాతా ఏ బ్యాంకులో ఉందండి?",
+  "Now tell me only the last four digits of your account number, not the full number.": "ఇప్పుడు మీ ఖాతా నంబరులోని చివరి నాలుగు అంకెలు మాత్రమే చెప్పండి, పూర్తి నంబరు వద్దు.",
+  "Sorry, I could not hear that properly. Could you say it once more?": "క్షమించండి అండీ, మీ మాట నాకు సరిగ్గా వినిపించలేదు. దయచేసి ఇంకొకసారి చెప్తారా?",
+  "Please speak a little slowly and clearly.": "పర్వాలేదండి, తీరిగ్గా చూడండి. కొంచెం నెమ్మదిగా, స్పష్టంగా మాట్లాడండి, నేను వింటున్నాను.",
+  "7 4, 5 2. Is that right?": "ఓ అలాగే, 7452. అదేనా అండీ?",
+  "29 November, that is yesterday. Is that right?": "29 నవంబర్, అంటే నిన్ననేనా?",
+  "8,000 rupees. Is that right?": "అయ్యో, అర్థమైంది. 8,000 రూపాయలు కట్ అయ్యాయి కదా, అంతేనా?",
+  "Your letter is ready. I will now read it to you line by line. Say \"okay\" if a line is right, or tell me the correct detail.": "మీ లేఖ సిద్ధంగా ఉంది. ఇప్పుడు నేను మీకు ఒక లైన్ తర్వాత మరొక లైన్ చదివి వినిపిస్తాను. లైన్ సరిగ్గా ఉంటే \"సరే\" అని చెప్పండి, లేదా సరైన వివరాలు ఏమిటో నాకు చెప్పండి.",
+  "This letter is to the Branch Manager of Indian Bank, తెనాలి branch.": "ఈ లేఖ తెనాలి ఇండియన్ బ్యాంక్ బ్రాంచ్ మేనేజర్ గారికి.",
+  "My name is సునీత రావు. The last four digits of my account are 7 4, 5 2.": "నా పేరు సునీత రావు. నా ఖాతా చిვర నాల్గు అంకెలు 7 4, 5 2.",
+  "On 29 November, 8,000 rupees were taken from my account. I did not make this transaction.": "నవంబర్ 29వ తేదీన నా ఖాతా నుండి 8,000 రూపాయలు పోయాయి. ఈ లావాదేవీ నేను చేయలేదు.",
+  "I did not tell anyone an OTP or PIN, and I did not tap any link.": "నేను ఎవరికీ OTP లేదా PIN చెప్పలేదు, అలాగే ఏ లింక్ మీద నొక్కలేదు.",
+  "I have already told the bank about this. That was noted on 30 November, at 10:30 am.": "నేను ఈ విషయం గురించి బ్యాంకు వారికి ఎప్పుడో చెప్పాను. అది నవంబర్ 30వ తారీఖున, ఉదయం 10:30 గంటలకు నమోదు చేశారు.",
+  "Under the RBI rules of 2017, please return 8,000 rupees within ten working days, stop any more debits, and give me a written acknowledgement.": "2017 RBI నిబంధనల ప్రకారం, దయచేసి పది పని దినాలలోపు 8,000 రూపాయలు వెనక్కి ఇవ్వండి, ఇంకా డబ్బులు పోకుండా ఆపండి, అలాగే నాకు వ్రాతపూర్వక రసీదు ఇవ్వండి.",
+  "That is the whole letter. There is space at the bottom for your thumbprint or signature. Shall I make it final?": "అది ఆ లేఖ అంతా. కింద మీ వేలిముద్ర వేయడానికి లేదా సంతకం చేయడానికి ఖాళీ ఉంది. నేను దీన్ని చివరిదిగా ఖరారు చేయమంటారా అండీ?",
+  "To make it final, just say \"yes\".": "అలాగేనండి, దీన్ని ఖరారు చేయడానికి దయచేసి \"అవును\" అని చెప్పండి.",
+  "Done! Your letter is final. Note down the print code: 7 1 4, 4 1 9.": "సరేనండి! మీ లేఖ సిద్ధమైంది. ఈ ప్రింట్ కోడ్ రాసుకోండి: 7 1 4, 4 1 9.",
+  "Give this code at any print shop or CSC. Then add your thumbprint or signature and hand the letter to the bank.": "ఏదైనా ప్రింట్ షాప్ లేదా CSC దగ్గర ఈ కోడ్ చూపించండి. ఆ తర్వాత మీ వేలిముద్ర లేదా సంతకం పెట్టి, ఆ లేఖను బ్యాంకులో ఇవ్వండి.",
+  "By the rules, the bank should return the money by 11 December. If it is not resolved in thirty days, go to the RBI Ombudsman.": "నిబంధనల ప్రకారం, డిసెంబర్ 11 లోపు బ్యాంకు వారు మీకు డబ్బు తిరిగి ఇవ్వాలి. ఒకవేళ 30 రోజుల్లో సమస్య పరిష్కారం కాకపోతే, మీరు RBI అంబుడ్స్‌మన్‌ను సంప్రదించండి.",
+  "We cannot promise the money will come back, but your letter is correct, and on time. Take care.": "డబ్బు తిరిగి వస్తుందని మేము హామీ ఇవ్వలేము, కానీ మీ లేఖ సరిగ్గా ఉంది మరియు సమయానికి పంపబడింది. జాగ్రత్తగా ఉండండి."
+ },
+ "expect": {
+  "bank": "Indian Bank",
+  "last4": "7452",
+  "debitDate": "2026-11-29",
+  "amount": 8000
+ }
+}

@@ -21,5 +21,7 @@ jobs:
           docker compose up -d --build
           for i in $(seq 1 30); do curl -sf http://localhost:3000/api/health && break; sleep 2; done
           curl -sf http://localhost:3000/ | grep -q "Bolo Arzi"
-          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://localhost:3000/api/extract -d '{}')" = "501"
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://localhost:3000/api/understand -d '{}')" = "501"
+          curl -sf -X POST 'http://localhost:3000/voice?lang=hi' -d CallSid=CA1 | grep -q '<Gather'
+          curl -s -X POST http://localhost:3000/api/tts -H 'Content-Type: application/json' -d '{"lang":"hi","role":"bot","text":"नमस्ते"}' -o /tmp/hi.mp3 && test -s /tmp/hi.mp3
           docker compose down

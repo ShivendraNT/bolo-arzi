@@ -1,12 +1,16 @@
+import type { Caps } from '../ai';
+import type { Language } from '../engine/lang';
+import type { UiText } from '../engine/lang/types';
 import type { Say } from '../engine/types';
 
 export type CallStatus = 'idle' | 'speaking' | 'listening' | 'thinking' | 'paused' | 'done';
-export type Banner = { kind: 'mic' | 'support' | 'offline' | 'network' | 'deleted'; hi: string; en: string } | null;
+export type Banner = { kind: 'mic' | 'support' | 'offline' | 'network' | 'deleted'; text: string; en: string } | null;
+type Choice = Language & { live: boolean; sample: boolean };
 
 type Props = {
-  mode: 'idle' | 'live' | 'sample';
+  mode: 'idle' | 'live' | 'sample' | 'demo';
   status: CallStatus;
-  stepLabel: { hi: string; en: string };
+  stepLabel: Say;
   current: Say | null;
   interim: string;
   heard: { text: string; redacted: boolean } | null;
@@ -14,8 +18,16 @@ type Props = {
   banner: Banner;
   hasSaved: boolean;
   liveSupported: boolean;
+  ui: UiText;
+  lang: Language;
+  own: boolean;
+  caps: Caps;
+  languages: Choice[];
+  sampleCaller?: string;
+  onLang: (code: string) => void;
   onCall: () => void;
   onSample: () => void;
+  onDemo: () => void;
   onResume: () => void;
   onEnd: () => void;
   onDelete: () => void;
@@ -32,15 +44,15 @@ function PhoneIcon({ className = '' }: { className?: string }) {
 function Indicator({ status }: { status: CallStatus }) {
   if (status === 'listening')
     return (
-      <div className="ring relative mx-auto grid h-24 w-24 place-items-center rounded-full bg-listen text-listen" data-testid="mic">
-        <svg viewBox="0 0 24 24" className="h-10 w-10 text-white" fill="currentColor" aria-hidden>
+      <div className="ring relative mx-auto grid h-20 w-20 place-items-center rounded-full bg-listen text-listen" data-testid="mic">
+        <svg viewBox="0 0 24 24" className="h-9 w-9 text-white" fill="currentColor" aria-hidden>
           <path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12h-2z" />
         </svg>
       </div>
     );
   if (status === 'speaking')
     return (
-      <div className="bars mx-auto grid h-24 w-24 place-items-center rounded-full bg-green/10 text-green" aria-label="Speaking">
+      <div className="bars mx-auto grid h-20 w-20 place-items-center rounded-full bg-green/10 text-green" aria-label="Speaking">
         <div>
           <span />
           <span />
@@ -50,91 +62,165 @@ function Indicator({ status }: { status: CallStatus }) {
       </div>
     );
   return (
-    <div className="mx-auto grid h-24 w-24 place-items-center rounded-full bg-paper-2 text-ink-2">
-      <span className="text-xs">{status === 'thinking' ? '…' : status === 'paused' ? 'Paused' : status === 'done' ? '✓' : ''}</span>
+    <div className={`mx-auto grid h-20 w-20 place-items-center rounded-full bg-paper-2 text-ink-2 ${status === 'thinking' ? 'thinking' : ''}`}>
+      <span className="text-xs">{status === 'thinking' ? '•••' : status === 'paused' ? 'Paused' : status === 'done' ? '✓' : ''}</span>
     </div>
   );
 }
 
 export function PhonePanel(p: Props) {
-  const label = { speaking: 'बोल रही है · Speaking', listening: 'सुन रही है · Listening', thinking: 'समझ रही है · Thinking', paused: 'रुकी हुई · Paused', done: 'पूरा · Done', idle: '' }[p.status];
+  const en = { speaking: 'Speaking', listening: 'Listening', thinking: 'Thinking', paused: 'Paused', done: 'Done', idle: '' }[p.status];
+  const local = p.status === 'idle' ? '' : p.ui[p.status];
+  const label = local && local !== en ? `${local} · ${en}` : en;
+  const chosen = p.languages.find((l) => l.code === p.lang.code)!;
+  const canCall = p.liveSupported && chosen.live;
   return (
-    <section className="mx-auto flex h-full w-full max-w-[380px] flex-col overflow-hidden rounded-[2.2rem] border-[10px] border-ink bg-white shadow-2xl" aria-label="Phone call">
-      <header className="flex items-center justify-between bg-green px-5 py-3 text-white">
+    <section
+      className="mx-auto flex w-full flex-col overflow-hidden bg-white max-sm:min-h-dvh sm:h-full sm:max-w-[380px] sm:rounded-[2.2rem] sm:border-[10px] sm:border-ink sm:shadow-2xl"
+      aria-label="Phone call"
+    >
+      <header className="flex items-center justify-between bg-green px-5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 text-white">
         <div>
-          <p className="font-hi text-lg font-bold leading-tight">बोलो अर्ज़ी</p>
+          <p className="font-loc text-lg font-bold leading-tight">बोलो अर्ज़ी</p>
           <p className="text-[11px] opacity-80">Bolo Arzi · free call</p>
         </div>
         {p.mode !== 'idle' && (
           <span className="rounded-full bg-white/15 px-2 py-0.5 text-[11px]" data-testid="mode">
-            {p.mode === 'sample' ? 'Sample call' : 'Live call'}
+            {p.mode === 'sample' ? 'Sample call' : p.mode === 'demo' ? 'AI caller demo' : 'Live call'}
           </span>
         )}
       </header>
 
       {p.banner && (
         <div role="alert" className={`px-4 py-2 text-sm ${p.banner.kind === 'offline' || p.banner.kind === 'network' ? 'bg-saffron-soft' : 'bg-red-50 text-danger'}`}>
-          <p className="font-hi">{p.banner.hi}</p>
+          {p.banner.text !== p.banner.en && <p className="font-loc">{p.banner.text}</p>}
           <p className="text-xs opacity-80">{p.banner.en}</p>
         </div>
       )}
 
       {p.mode === 'idle' ? (
-        <div className="flex flex-1 flex-col items-center justify-center gap-5 px-6 py-8 text-center">
-          <p className="font-hi text-xl font-semibold leading-snug">अपनी परेशानी बोलिए, अर्ज़ी सुनिए, फिर साइन कीजिए।</p>
-          <p className="text-sm text-ink-2">Say your problem. Hear your application before you sign.</p>
+        <div className="flex flex-1 flex-col items-center gap-4 overflow-y-auto px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-center">
+          <div>
+            {p.own && p.ui.tagline !== 'Say your problem. Hear your application before you sign.' && (
+              <p className="font-loc text-lg font-semibold leading-snug" dir="auto">
+                {p.ui.tagline}
+              </p>
+            )}
+            <p className="mt-1 text-sm text-ink-2">Say your problem. Hear your application before you sign.</p>
+          </div>
+
+          <fieldset className="w-full">
+            <legend className="mb-2 text-xs font-medium text-ink-2">Choose your language</legend>
+            <div className="grid grid-cols-3 gap-1.5" role="radiogroup" data-testid="languages">
+              {p.languages.map((l) => {
+                const on = l.code === p.lang.code;
+                return (
+                  <button
+                    key={l.code}
+                    role="radio"
+                    aria-checked={on}
+                    lang={l.code}
+                    onClick={() => p.onLang(l.code)}
+                    className={`min-h-11 rounded-xl border px-1 py-1.5 leading-tight transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-green/50 ${
+                      on ? 'border-green bg-green text-white' : l.live ? 'border-line bg-white hover:border-green/50' : 'border-dashed border-line bg-white text-ink-2'
+                    }`}
+                    data-testid={`lang-${l.code}`}
+                  >
+                    <span className="font-loc block text-[15px] font-semibold">{l.name}</span>
+                    <span className={`block text-[10px] ${on ? 'text-white/80' : 'text-ink-2'}`}>{l.nameEn}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+
           <button
             onClick={p.onCall}
-            className="grid h-24 w-24 place-items-center rounded-full bg-green-2 text-white shadow-lg transition hover:scale-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-green/40"
-            aria-label="Call Bolo Arzi (uses your microphone)"
+            disabled={!canCall}
+            className="grid h-20 w-20 shrink-0 place-items-center rounded-full bg-green-2 text-white shadow-lg transition hover:scale-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-green/40 disabled:cursor-not-allowed disabled:bg-ink-2/40 disabled:hover:scale-100"
+            aria-label={`Call Bolo Arzi in ${p.lang.nameEn} (uses your microphone)`}
             data-testid="call"
           >
-            <PhoneIcon className="h-10 w-10" />
+            <PhoneIcon className="h-9 w-9" />
           </button>
-          <p className="-mt-2 text-xs text-ink-2">{p.liveSupported ? 'Live call uses your microphone (Chrome, Hindi)' : 'Live call needs Chrome. Try the sample call.'}</p>
+          <p className="-mt-2 text-xs text-ink-2" data-testid="call-note">
+            {!p.liveSupported
+              ? 'Live calls need Chrome. Try the sample call.'
+              : !chosen.live
+                ? p.caps.quota
+                  ? `The free AI quota for today is used up, so live calls in ${p.lang.nameEn} are paused. Hindi and English work without it.`
+                  : `Calls in ${p.lang.nameEn} need the AI layer (key not set: see .env.example). Hindi and English work without it.`
+                : p.own && !p.caps.ai
+                  ? `Live call in ${p.lang.nameEn}, understood on this device`
+                  : `Live call in ${p.lang.nameEn}${p.caps.ai ? ', understood with AI' : ''}`}
+          </p>
           {p.hasSaved && (
-            <button onClick={p.onResume} className="rounded-full border border-green px-4 py-2 text-sm font-medium text-green" data-testid="resume">
-              ↻ पिछली कॉल जारी रखें · Continue last call
+            <button onClick={p.onResume} className="min-h-11 rounded-full border border-green px-4 py-2 text-sm font-medium text-green transition-colors hover:bg-green/5" data-testid="resume">
+              ↻ Continue last call
             </button>
           )}
-          <button onClick={p.onSample} className="rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white" data-testid="sample">
-            ▶ Play sample call (Sunita)
-          </button>
-          <button onClick={p.onDelete} className="text-xs text-ink-2 underline">
+          {chosen.sample && (
+            <button onClick={p.onSample} className="min-h-11 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-85" data-testid="sample">
+              ▶ Play sample call{p.sampleCaller ? ` (${p.sampleCaller})` : ''}
+            </button>
+          )}
+          {p.caps.ai && (
+            <button onClick={p.onDemo} className="min-h-11 rounded-full border border-ink px-5 py-2.5 text-sm font-medium transition-colors hover:bg-paper-2" data-testid="demo">
+              ▶ Demo: an AI caller in {p.lang.nameEn}
+            </button>
+          )}
+          <button onClick={() => window.confirm('Delete every saved call and letter on this device? This cannot be undone.') && p.onDelete()} className="mt-auto min-h-11 px-2 text-xs text-ink-2 underline hover:text-danger">
             Delete everything saved on this device
           </button>
         </div>
       ) : (
-        <div className="flex flex-1 flex-col gap-4 px-5 py-5">
-          <div className="flex items-center justify-between text-xs">
+        <div className="flex flex-1 flex-col gap-4 px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+          <div className="flex items-center justify-between gap-2 text-xs">
             <span className="rounded-full bg-paper-2 px-2.5 py-1 font-medium" data-testid="step">
-              <span className="font-hi">{p.stepLabel.hi}</span> · {p.stepLabel.en}
+              {p.stepLabel.text !== p.stepLabel.en && <span className="font-loc">{p.stepLabel.text} · </span>}
+              {p.stepLabel.en}
             </span>
-            <span className="text-ink-2">{label}</span>
+            <span className="text-right text-ink-2">{label}</span>
           </div>
 
           <div className="min-h-[148px] rounded-2xl bg-paper p-4" aria-live="polite" data-testid="prompt">
             {p.current && (
-              <div key={p.current.hi} className="fadein">
-                <p className="font-hi text-[19px] font-semibold leading-snug">{p.current.hi}</p>
-                <p className="mt-2 text-xs leading-snug text-ink-2">{p.current.en}</p>
+              <div key={p.current.text} className="fadein">
+                <p className="font-loc text-[19px] font-semibold leading-snug" dir="auto" lang={p.lang.code}>
+                  {p.current.text}
+                </p>
+                {p.current.text !== p.current.en && <p className="mt-2 text-xs leading-snug text-ink-2">{p.current.en}</p>}
               </div>
             )}
           </div>
 
           <Indicator status={p.status} />
-          {p.status === 'listening' && p.yesNo && <p className="-mt-2 text-center font-hi text-sm text-ink-2">हाँ · ना</p>}
+          {p.status === 'listening' && p.yesNo && <p className="-mt-2 text-center text-sm text-ink-2">yes · no</p>}
 
           <div className="min-h-[64px] rounded-2xl border border-listen/30 bg-listen/5 p-3" data-testid="transcript">
-            <p className="text-[11px] uppercase tracking-wide text-listen">{p.mode === 'sample' ? 'Sunita says (simulated voice)' : 'You said'}</p>
-            <p className="font-hi text-[16px]">
+            <p className="text-[11px] font-medium text-listen">{p.mode === 'sample' ? `${p.sampleCaller ?? 'The caller'} says (simulated voice)` : p.mode === 'demo' ? 'The AI caller says (simulated)' : 'You said'}</p>
+            <p className="font-loc text-[16px]" dir="auto" lang={p.lang.code}>
               {p.status === 'listening' ? p.interim || '…' : p.heard ? (p.heard.redacted ? '🔒 hidden for your safety' : p.heard.text) : ''}
             </p>
           </div>
 
-          <div className="mt-auto flex justify-center">
-            <button onClick={p.onEnd} className="grid h-14 w-14 place-items-center rounded-full bg-danger text-white" aria-label="End call" data-testid="end">
+          <div className="mt-auto flex flex-col items-center gap-1">
+            <button
+              onClick={p.onEnd}
+              className="grid h-16 w-16 place-items-center rounded-full bg-danger text-white shadow-lg transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-4 focus-visible:ring-danger/40"
+              aria-label="End call"
+              data-testid="end"
+            >
               <PhoneIcon className="h-6 w-6 rotate-[135deg]" />
+            </button>
+            {/* On a phone the letter is below the call screen. */}
+            <button
+              type="button"
+              onClick={() => document.getElementById('case')?.scrollIntoView()}
+              className="min-h-11 px-3 text-xs text-ink-2 underline sm:hidden"
+              data-testid="see-letter"
+            >
+              ↓ See the letter as it fills in
             </button>
           </div>
         </div>

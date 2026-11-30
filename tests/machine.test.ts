@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { Machine } from '../src/engine/machine';
-import { SAMPLE_SCRIPT, sampleClock, sampleRng } from '../src/speech/sampleScript';
+import { HI } from '../src/engine/lang/hi';
+import { sampleClock, sampleRng } from '../src/speech/sampleScript';
+
+const SAMPLE_SCRIPT = HI.sample.script;
 import type { Turn } from '../src/engine/types';
 
 function newMachine() {
@@ -11,7 +14,7 @@ function run(m: Machine, lines: string[]): Turn[] {
   for (const text of lines) turns.push(m.handle({ type: 'heard', text }));
   return turns;
 }
-const spoken = (turns: Turn[]) => turns.flatMap((t) => t.say.map((s) => s.hi)).join('\n');
+const spoken = (turns: Turn[]) => turns.flatMap((t) => t.say.map((s) => s.text)).join('\n');
 
 describe('the sample call', () => {
   it('runs end to end with no typing and no LLM', () => {
@@ -32,8 +35,8 @@ describe('the sample call', () => {
     expect(m.s.approvedAt).toBeTruthy();
     const all = spoken(turns);
     expect(all).toContain('1930');
-    expect(all).toContain('माफ़ कीजिए, समझ नहीं आया'); // the unclear-speech step
-    expect(all).toContain('ठीक है, बदल दिया'); // the spoken correction
+    expect(all).toContain('ठीक से सुनाई नहीं दिया'); // the unclear-speech step
+    expect(all).toContain('बदल दिया'); // the spoken correction
     expect(all).toContain('चार दो, सात एक');
     expect(all).toContain('आठ हज़ार रुपये');
     expect(all).toContain('वादा हम नहीं कर सकते'); // never promises an outcome
@@ -49,7 +52,7 @@ describe('the sample call', () => {
     expect(en).toContain('RBI circular');
     expect(en).toContain('ending in 4271');
     expect(m.letter).toHaveLength(6);
-    expect(m.letter.every((u) => u.hi.length > 10)).toBe(true);
+    expect(m.letter.every((u) => u.text.length > 10)).toBe(true);
   });
 });
 
@@ -59,7 +62,7 @@ describe('safety', () => {
     run(m, SAMPLE_SCRIPT.slice(0, 2));
     const t = m.handle({ type: 'heard', text: 'मेरा ओटीपी चार पाँच छह सात आठ नौ है' });
     expect(t.redact).toBe(true);
-    expect(t.say[0].hi).toContain('मत बताइए');
+    expect(t.say[0].text).toContain('मत बताइए');
     expect(JSON.stringify(m.s)).not.toContain('456789');
   });
   it('keeps only the last four digits of a full account number', () => {
@@ -84,8 +87,8 @@ describe('unclear speech and noise', () => {
     const m = newMachine();
     run(m, SAMPLE_SCRIPT.slice(0, 4));
     expect(m.s.step).toBe('bank');
-    expect(m.handle({ type: 'heard', text: 'उम्म' }).say[0].hi).toContain('समझ नहीं आया');
-    expect(m.handle({ type: 'heard', text: 'वो वाला' }).say[0].hi).toContain('क्या बैंक स्टेट बैंक');
+    expect(m.handle({ type: 'heard', text: 'उम्म' }).say[0].text).toContain('सुनाई नहीं दिया');
+    expect(m.handle({ type: 'heard', text: 'वो वाला' }).say[0].text).toContain('क्या आपका बैंक स्टेट बैंक');
     m.handle({ type: 'heard', text: 'ना' });
     m.handle({ type: 'heard', text: 'हाँ' }); // second fallback bank
     expect(m.data.bank).toBe('Punjab National Bank');
@@ -97,20 +100,20 @@ describe('unclear speech and noise', () => {
     m.handle({ type: 'silence' });
     const t = m.handle({ type: 'silence' });
     expect(m.s.paused).toBe(true);
-    expect(t.say[0].hi).toContain('सेव');
+    expect(t.say[0].text).toContain('सेव');
     const resumed = new Machine({ state: m.s, now: sampleClock() });
-    expect(resumed.handle({ type: 'resume' }).say[0].hi).toContain('पिछली बार');
+    expect(resumed.handle({ type: 'resume' }).say[0].text).toContain('पिछली बार');
     expect(resumed.s.step).toBe('name');
   });
   it('rejects a future date and a zero amount', () => {
     const m = newMachine();
     run(m, ['मेरे खाते से पैसे कट गए', 'हाँ', 'ना', 'रमेश', 'एसबीआई', 'शकरपुर', '1234', 'हाँ']);
     expect(m.s.step).toBe('debitDate');
-    expect(m.handle({ type: 'heard', text: '15 जनवरी 2027' }).say[0].hi).toBeTruthy();
-    expect(m.handle({ type: 'heard', text: 'कल' }).say[0].hi).toContain('सही है');
+    expect(m.handle({ type: 'heard', text: '15 जनवरी 2027' }).say[0].text).toBeTruthy();
+    expect(m.handle({ type: 'heard', text: 'कल' }).say[0].text).toContain('सही है');
     m.handle({ type: 'heard', text: 'हाँ' });
     expect(m.s.step).toBe('amount');
-    expect(m.handle({ type: 'heard', text: 'शून्य' }).say[0].hi).toContain('शून्य नहीं');
+    expect(m.handle({ type: 'heard', text: 'शून्य' }).say[0].text).toContain('शून्य नहीं');
   });
   it('only a bare yes finalises the letter', () => {
     const m = newMachine();

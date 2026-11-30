@@ -2,7 +2,7 @@
 // 3 working days to report (zero liability), 10 working days for the bank to
 // credit the money, 30 days before the RBI Ombudsman, 90 days for a final decision.
 // Bank working days skip Sundays and the 2nd and 4th Saturdays (public holidays are not modelled).
-import { fromISODate, toISODate } from './words';
+import { fromISODate, toISODate } from './dates';
 import type { CaseData } from './types';
 
 export function isBankHoliday(d: Date): boolean {

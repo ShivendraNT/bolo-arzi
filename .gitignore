@@ -11,3 +11,4 @@ deck/pages
 deck/montage.png
 e2e/__pycache__
 __pycache__
+dist-server

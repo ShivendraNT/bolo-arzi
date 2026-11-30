@@ -1,9 +1,15 @@
 // Regression tests for issues found in the independent pre-submission review.
 import { describe, expect, it } from 'vitest';
-import { containsSecret, correctionPart, isBareYesNo, parseAmount, parseYesNo } from '../src/engine/hindi';
-import { parseBank, parseDate, parseName } from '../src/engine/words';
+import { HI } from '../src/engine/lang/hi';
+import { parser } from '../src/engine/parse';
 import { Machine } from '../src/engine/machine';
-import { SAMPLE_SCRIPT, sampleClock, sampleRng } from '../src/speech/sampleScript';
+import { sampleClock, sampleRng } from '../src/speech/sampleScript';
+
+const P = parser(HI);
+const { correctionPart, isBareYesNo, amount: parseAmount, yesNo: parseYesNo, bank: parseBank, name: parseName } = P;
+const containsSecret = (t: string) => P.secret(t);
+const parseDate = (t: string, now: Date) => P.date(t, now);
+const SAMPLE_SCRIPT = HI.sample.script;
 
 const NOW = new Date(2026, 10, 29, 9, 12);
 

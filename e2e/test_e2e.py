@@ -5,6 +5,7 @@ import sys, re, os
 from playwright.sync_api import sync_playwright, expect
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:3000/"
+AI = "--ai" in sys.argv  # the server has a model configured
 SHOTS = os.path.join(os.path.dirname(__file__), "shots")
 os.makedirs(SHOTS, exist_ok=True)
 
@@ -41,10 +42,39 @@ def main():
             page.get_by_test_id("code").fill("111111")
             page.get_by_role("button", name="Find letter").click()
             expect(page.get_by_role("alert")).to_contain_text("No letter found")
+
+            # The English sample call, read back in English
+            page.goto(BASE + "?demo=1&speed=25&lang=en")
+            expect(page.get_by_test_id("stamp")).to_be_visible(timeout=60000)
+            expect(page.get_by_test_id("stamp")).to_contain_text("Read back to the customer in English")
+            expect(page.locator('[data-unit="to"]')).to_contain_text("HDFC Bank")
+            expect(page.locator('[data-unit="what"]')).to_contain_text("On 28 November 2026, Rs. 12,500 was debited")
+
+            # Every recorded AI call (the other 10 languages) replays to an approved letter, read back in its language
+            if label == "desktop":
+                recorded = page.evaluate("fetch('audio/samples.json').then(r => r.ok ? r.json() : {}).catch(() => ({}))")
+                names = {"bn": "Bengali", "mr": "Marathi", "te": "Telugu", "ta": "Tamil", "gu": "Gujarati", "ur": "Urdu", "kn": "Kannada", "or": "Odia", "ml": "Malayalam", "pa": "Punjabi"}
+                for code in recorded:
+                    page.goto(BASE + f"?demo=1&speed=25&lang={code}")
+                    expect(page.get_by_test_id("stamp")).to_be_visible(timeout=90000)
+                    expect(page.get_by_test_id("stamp")).to_contain_text(f"Read back to the customer in {names[code]}")
+                print(f"recorded AI calls replayed: {', '.join(recorded) or 'none'}")
+
+            # Every language is offered; without a model, Tamil says it needs the AI layer
+            page.goto(BASE + "?lang=hi")
+            expect(page.get_by_test_id("languages").get_by_role("radio")).to_have_count(12)
+            page.get_by_test_id("lang-ta").click()
+            expect(page.get_by_test_id("lang-ta")).to_have_attribute("aria-checked", "true")
+            if not AI:
+                expect(page.get_by_test_id("call")).to_be_disabled()
+                expect(page.get_by_test_id("call-note")).to_contain_text("need the AI layer")
+            page.get_by_test_id("lang-hi").click()
+            expect(page.get_by_test_id("call")).to_be_enabled()
+            page.screenshot(path=f"{SHOTS}/{label}-5-languages.png", full_page=True)
             page.close()
         browser.close()
         assert not errors, errors
-        print("E2E OK: sample call, letter, stamp, timeline, print page (desktop + mobile)")
+        print("E2E OK: Hindi + English sample calls, letter, stamp, timeline, print page, language picker (desktop + mobile)")
 
 if __name__ == "__main__":
     main()

@@ -1,14 +1,37 @@
-export type Say = { hi: string; en: string };
+/** One spoken line: `text` in the caller's language (or the English master line, for the AI layer
+ *  to say in the caller's language), `en` as the on-screen English subtitle. */
+export type Say = { text: string; en: string; letter?: boolean /* a paragraph of the letter, read back faithfully */ };
+
+/** What the AI layer understood from one answer, after ai.mjs checked its shape. */
+export type Understood = {
+  answer: 'yes' | 'no' | null;
+  unclear: boolean;
+  facts: Partial<{
+    complaint: 'unauthorised_debit' | 'other';
+    name: string;
+    nameLocal: string;
+    bank: string;
+    branch: string;
+    branchLocal: string;
+    last4: string;
+    debitDate: string;
+    amount: number;
+    toldBank: boolean;
+    otpShared: boolean;
+    clickedLink: boolean;
+  }>;
+};
 
 export type Field = 'name' | 'bank' | 'branch' | 'last4' | 'debitDate' | 'amount' | 'otpShared' | 'clickedLink' | 'reportedAt';
 
 export interface CaseData {
   name?: string;
-  nameHi?: string;
+  /** Name, bank and branch as the caller said them, in her script (spoken back in the read-back). */
+  nameLoc?: string;
   bank?: string;
-  bankHi?: string;
+  bankLoc?: string;
   branch?: string;
-  branchHi?: string;
+  branchLoc?: string;
   last4?: string;
   debitDate?: string; // yyyy-mm-dd
   amount?: number;
@@ -39,6 +62,8 @@ export type Step =
   | 'unsupported';
 
 export interface MachineState {
+  /** The call's language code (see src/engine/lang). */
+  lang: string;
   step: Step;
   data: CaseData;
   /** Failed attempts on the current step (unclear speech). */
@@ -54,12 +79,14 @@ export interface MachineState {
   printCode?: string;
   paused: boolean;
   events: number;
+  /** Numbers she already said were wrong once (the next try asks the slower way). */
+  redo?: ('last4' | 'debitDate' | 'amount')[];
 }
 
 export type MachineEvent =
   | { type: 'start' }
   | { type: 'resume' }
-  | { type: 'heard'; text: string }
+  | { type: 'heard'; text: string; ai?: Understood }
   | { type: 'silence' };
 
 export type Turn = {

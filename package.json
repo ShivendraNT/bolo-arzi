@@ -6,8 +6,8 @@
   "description": "Voice-first bank dispute letters for people who cannot read English. Say your problem, hear your application before you sign.",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "start": "node server.mjs",
+    "build": "tsc --noEmit && vite build && esbuild src/engine/server-entry.ts --bundle --platform=node --format=esm --log-level=warning --outfile=dist-server/engine.mjs",
+    "start": "node --env-file-if-exists=.env server.mjs",
     "test": "vitest run",
     "lines": "tsx scripts/collect-lines.ts"
   },

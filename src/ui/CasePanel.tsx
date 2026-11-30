@@ -1,6 +1,7 @@
 import type { Machine } from '../engine/machine';
 import type { Field } from '../engine/types';
-import { dateEn, timeEn } from '../engine/words';
+import { dateEn, timeEn } from '../engine/dates';
+import type { Persona } from '../speech/adapters';
 import { Letter } from './Letter';
 
 type Card = { field: Field; label: string; value?: string };
@@ -69,7 +70,50 @@ export function TimelineCard({ m }: { m: Machine }) {
   );
 }
 
-export function CasePanel({ m, seal }: { m: Machine; seal?: string }) {
+/** After an AI-caller demo: does the letter hold exactly what she was told to say? */
+function DemoCheck({ m, p }: { m: Machine; p: Persona }) {
+  const d = m.data;
+  // names and places may be spelled two ways in English (Shantiniketan / Santiniketan): close enough counts
+  const same = (a?: string, b?: string) => {
+    const x = (a ?? '').toLowerCase().replace(/[^a-z]/g, '').replace(/h/g, '');
+    const y = (b ?? '').toLowerCase().replace(/[^a-z]/g, '').replace(/h/g, '');
+    if (!x || !y) return false;
+    const d = Array.from({ length: y.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= x.length; i++) {
+      let prev = d[0];
+      d[0] = i;
+      for (let j = 1; j <= y.length; j++) [prev, d[j]] = [d[j], Math.min(d[j] + 1, d[j - 1] + 1, prev + (x[i - 1] === y[j - 1] ? 0 : 1))];
+    }
+    return d[y.length] <= Math.max(1, Math.floor(Math.max(x.length, y.length) / 5));
+  };
+  const rows: [string, boolean, string, string][] = [
+    ['Name', same(d.name, p.name), d.name ?? '—', p.name],
+    ['Bank', d.bank === p.bank, d.bank ?? '—', p.bank],
+    ['Branch', same(d.branch, p.branch), d.branch ?? '—', p.branch],
+    ['Account', d.last4 === p.last4, d.last4 ?? '—', p.last4],
+    ['Debit date', d.debitDate === p.debitDate, d.debitDate ? dateEn(d.debitDate) : '—', dateEn(p.debitDate)],
+    ['Amount', d.amount === p.amount, d.amount != null ? `₹${d.amount.toLocaleString('en-IN')}` : '—', `₹${p.amount.toLocaleString('en-IN')}`],
+  ];
+  const ok = rows.filter((r) => r[1]).length;
+  return (
+    <section className="rounded-xl border border-line bg-white p-4" data-testid="demo-check">
+      <h3 className="text-sm font-semibold">
+        AI caller check: {ok} of {rows.length} facts in the letter match what she was told
+      </h3>
+      <ul className="mt-2 grid gap-1 text-sm sm:grid-cols-2">
+        {rows.map(([label, good, got, want]) => (
+          <li key={label} className={good ? 'text-green' : 'text-danger'}>
+            {good ? '✓' : '✗'} {label}: {got}
+            {!good && <span className="text-ink-2"> (she meant {want})</span>}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-xs text-ink-2">Her facts were picked at random by code; the model only played her. Every number was read back to her for a yes.</p>
+    </section>
+  );
+}
+
+export function CasePanel({ m, seal, langName, readingText, persona }: { m: Machine; seal?: string; langName: string; readingText?: string; persona?: Persona | null }) {
   const reading = m.s.step === 'readback' || m.s.step === 'correction' ? m.s.line : null;
   const letterDate = m.letterDate;
   return (
@@ -83,8 +127,9 @@ export function CasePanel({ m, seal }: { m: Machine; seal?: string }) {
           <span>The arzi (fills in as she speaks)</span>
           {reading !== null && <span className="rounded-full bg-saffron px-2 py-0.5 text-xs font-medium text-white">Reading aloud</span>}
         </h2>
-        <Letter units={m.letter} data={m.data} letterDate={letterDate} reading={reading} approvedAt={m.s.approvedAt} code={m.s.printCode} seal={seal} />
+        <Letter units={m.letter} data={m.data} letterDate={letterDate} reading={reading} readingText={readingText} approvedAt={m.s.approvedAt} code={m.s.printCode} seal={seal} langName={langName} />
       </section>
+      {persona && <DemoCheck m={m} p={persona} />}
       {m.s.step === 'done' && <TimelineCard m={m} />}
     </div>
   );

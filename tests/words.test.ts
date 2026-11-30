@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { classifyComplaint, parseBank, parseDate, parseName, parsePlace, transliterate } from '../src/engine/words';
+import { HI } from '../src/engine/lang/hi';
+import { parser } from '../src/engine/parse';
+import { romanize as transliterate } from '../src/engine/text';
+
+const P = parser(HI);
+const { bank: parseBank, name: parseName, place: parsePlace, complaint: classifyComplaint } = P;
+const parseDate = (t: string, now: Date) => P.date(t, now);
 import { addWorkingDays, caseTimeline, isBankHoliday } from '../src/engine/timeline';
 
 const NOW = new Date(2026, 10, 29, 9, 12); // Sunday 29 Nov 2026
@@ -18,7 +24,7 @@ describe('transliteration', () => {
 
 describe('names and places', () => {
   it('strips "my name is"', () => {
-    expect(parseName('हमार नाम सुनीता देवी बा')).toEqual({ hi: 'सुनीता देवी', en: 'Sunita Devi' });
+    expect(parseName('हमार नाम सुनीता देवी बा')).toEqual({ loc: 'सुनीता देवी', en: 'Sunita Devi' });
     expect(parseName('मेरा नाम')).toBeNull();
   });
   it('strips "branch"', () => expect(parsePlace('लक्ष्मी नगर शाखा में')?.en).toBe('Lakshmi Nagar'));

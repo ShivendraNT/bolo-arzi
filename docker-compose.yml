@@ -4,8 +4,18 @@ services:
     ports:
       - "3000:3000"
     environment:
-      # All optional. The app starts and works without them (see .env.example).
+      # All optional: the app starts and Hindi/English calls work without them (see .env.example).
+      # With a model, the AI layer understands and speaks every language in the app.
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-}
       LLM_API_KEY: ${LLM_API_KEY:-}
-      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
-      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      LLM_MODEL_SPEAK: ${LLM_MODEL_SPEAK:-}
+      LLM_MODEL_CALLER: ${LLM_MODEL_CALLER:-}
+      LLM_RPM: ${LLM_RPM:-}
+      LLM_FALLBACK_MODELS: ${LLM_FALLBACK_MODELS:-}
+      # Real phone calls (Twilio), also optional: see "Real phone calls" in README.md.
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # reach a local Ollama on the host, on Linux too
     restart: unless-stopped
