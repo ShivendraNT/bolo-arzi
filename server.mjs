@@ -58,7 +58,7 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-const KEY_NOT_SET = { error: 'key not set', hint: 'Set LLM_BASE_URL, LLM_MODEL and LLM_API_KEY in .env (see .env.example). Hindi and English calls work without it.' };
+const KEY_NOT_SET = { error: 'key not set', hint: 'Optional AI add-on: set LLM_BASE_URL, LLM_MODEL and LLM_API_KEY in .env (see .env.example) to turn it on. Hindi and English calls work without it.' };
 const str = (v, max) => typeof v === 'string' && v.trim() && v.length <= max;
 
 async function handle(req, res) {
@@ -141,5 +141,5 @@ if (process.env.PUBLIC_URL)
     }
   })();
 server.listen(PORT, () =>
-  console.log(`Bolo Arzi running on http://localhost:${PORT} (AI layer ${AI.on ? `on: ${AI.model}` : 'off: key not set, Hindi and English use on-device rules'})`),
+  console.log(`Bolo Arzi running on http://localhost:${PORT} (AI layer ${AI.on ? `on: ${AI.model}` : 'off (optional): Hindi and English use on-device rules'})`),
 );

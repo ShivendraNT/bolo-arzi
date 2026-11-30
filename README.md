@@ -16,7 +16,7 @@ docker compose up
 
 Open **http://localhost:3000**. No `.env` and no keys are needed.
 
-| | Without any key | With a model (free Gemini key, or a local model) |
+| | Out of the box (no keys, no `.env`) | Optional AI add-on (a free Gemini key, or a local model) |
 |---|---|---|
 | Languages for live calls | Hindi (and Bhojpuri), English: on-device rules | All 12: हिन्दी, বাংলা, मराठी, తెలుగు, தமிழ், ગુજરાતી, اردو, ಕನ್ನಡ, ଓଡ଼ିଆ, മലയാളം, ਪੰਜਾਬੀ, English |
 | Understanding | Rules for numbers, dates, banks, names, yes/no | The AI layer, with rules first in Hindi and English |
@@ -107,7 +107,7 @@ python3 e2e/test_live_mock.py         # real Chrome, simulated microphone: live 
 python3 e2e/test_ai_call.py           # real Chrome, a Tamil call through the AI layer (needs a model configured)
 python3 e2e/test_mobile.py            # emulated Pixel 7 (Chrome) and iPhone 14 (WebKit): layout, sample call, live call, print page
 npx tsx scripts/make-audio.ts en      # re-record the English sample call with natural voices
-python demo/voice_call.py            # the Hindi sample's voices (Sarvam Bulbul v3, needs SARVAM_API_KEY; recorded once)
+python demo/voice_call.py            # the Hindi sample's voices (Sarvam Bulbul v3; only to re-record them, never to run the app)
 ```
 
 ## Honest limits of this prototype

@@ -150,8 +150,8 @@ export function PhonePanel(p: Props) {
                 ? p.caps.quota
                   ? `The free AI quota for today is used up, so live calls in ${p.lang.nameEn} are paused. Hindi and English work without it.`
                   : !p.caps.server
-                    ? `Live calls in ${p.lang.nameEn} use AI, so they run on the full app (Docker + a free key). On this web demo, Hindi and English work live${chosen.sample ? `, or play the ${p.lang.nameEn} sample call below` : ''}.`
-                    : `Live calls in ${p.lang.nameEn} need a free AI key (key not set: see .env.example). Hindi and English work without one.`
+                    ? `Live calls in ${p.lang.nameEn} use the optional AI add-on, which this web demo does not include. Hindi and English work live here${chosen.sample ? `, or play the ${p.lang.nameEn} sample call below` : ''}.`
+                    : `Live calls in ${p.lang.nameEn} use the optional AI add-on (key not set: see .env.example). Hindi and English work right now${chosen.sample ? `, or play the ${p.lang.nameEn} sample call below` : ''}.`
                 : p.own && !p.caps.ai
                   ? `Live call in ${p.lang.nameEn}, understood on this device`
                   : `Live call in ${p.lang.nameEn}${p.caps.ai ? ', understood with AI' : ''}`}
