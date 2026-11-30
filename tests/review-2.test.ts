@@ -36,7 +36,7 @@ const tamilTo = (step: string) => {
 };
 const hindiToReadback = () => {
   const m = call();
-  upTo(m, 'readback', HI.sample.script.slice(0, 12).map((t) => [t] as [string]));
+  upTo(m, 'readback', HI.sample.script.slice(0, 13).map((t) => [t] as [string]));
   return m;
 };
 
@@ -105,6 +105,11 @@ describe('5-9, 12-14. words, numbers, dates, banks', () => {
     expect(P.secret('pin code 560041')).toBe(false);
     expect(H.secret('पिन कोड 841428')).toBe(false);
     expect(P.secret('my upi pin is 1234')).toBe(true);
+  });
+  it('the live transcript hides a PIN from its first digit', () => {
+    expect(H.secret('हमार एटीएम के पिन चार', { partial: true })).toBe(true);
+    expect(H.secret('हमार एटीएम के पिन चार')).toBe(false); // a finished sentence needs 3 digits
+    expect(H.secret('ना ना, केहू के कुछ ना बतवनी। ना ओटीपी, ना कवनो लिंक।', { partial: true })).toBe(false);
   });
   it('7. a yes to "did that happen to you?" goes on', () => {
     const m = call();

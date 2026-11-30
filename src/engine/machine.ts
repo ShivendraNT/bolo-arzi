@@ -69,8 +69,8 @@ export class Machine {
     return st === 'urgent' || st.startsWith('screen') || st.endsWith('_confirm') || st === 'final' || (this.s.attempts >= 2 && (st === 'bank' || st === 'debitDate'));
   }
   /** Secret check for any text (also used on the live transcript). */
-  secret(text: string) {
-    return this.P.secret(text, { allowLongDigits: this.s.step === 'last4' });
+  secret(text: string, partial = false) {
+    return this.P.secret(text, { allowLongDigits: this.s.step === 'last4', partial });
   }
 
   /** One line in the call's pack and its English subtitle; names are given in the caller's script. */

@@ -12,3 +12,5 @@ deck/montage.png
 e2e/__pycache__
 __pycache__
 dist-server
+demo/video/public
+demo/video/out

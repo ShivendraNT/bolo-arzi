@@ -168,8 +168,9 @@ function build(L: LangPack) {
   // Spelled in English letters they all come back to the same few forms.
   const SECRET_SOUNDS = new Set(['otipi', 'odibi', 'otibi', 'odipi', 'otp', 'pin', 'pinn', 'sivivi', 'cvv', 'empin', 'pasvard', 'pasward']);
   const isSecretWord = (w: string) => SECRET(w) || (!isLatin(w) && SECRET_SOUNDS.has(romanize(w).toLowerCase()));
-  /** An OTP / PIN / CVV / card number being read out. Never stored, never shown. */
-  function secret(input: string, opts: { allowLongDigits?: boolean } = {}): boolean {
+  /** An OTP / PIN / CVV / card number being read out. Never stored, never shown.
+   *  `partial`: a transcript still being spoken; the digits arrive one by one, so hide at the first. */
+  function secret(input: string, opts: { allowLongDigits?: boolean; partial?: boolean } = {}): boolean {
     const n = norm(input);
     const d = digits(input);
     const longestRun = Math.max(0, ...(n.match(/\d+/g) ?? []).map((r) => r.length));
@@ -177,7 +178,7 @@ function build(L: LangPack) {
     // "pin code 560041" is a postal code
     const said = t.some((w, i) => isSecretWord(w) && !/^(code|kod|कोड)$/.test(t[i + 1] ?? ''));
     const mentioned = said || SECRET_PHRASES.some((p) => ` ${n} `.includes(` ${p} `) || (!isLatin(p) && n.includes(p)));
-    if (mentioned && d.length >= 3) return true;
+    if (mentioned && d.length >= (opts.partial ? 1 : 3)) return true;
     if (!opts.allowLongDigits && (longestRun >= 12 || d.length >= 12)) return true;
     return false;
   }

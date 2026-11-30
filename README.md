@@ -106,7 +106,8 @@ python3 e2e/test_e2e.py               # real Chrome: sample calls → letter →
 python3 e2e/test_live_mock.py         # real Chrome, simulated microphone: live call, OTP redaction, mic blocked, pause and resume
 python3 e2e/test_ai_call.py           # real Chrome, a Tamil call through the AI layer (needs a model configured)
 python3 e2e/test_mobile.py            # emulated Pixel 7 (Chrome) and iPhone 14 (WebKit): layout, sample call, live call, print page
-npx tsx scripts/make-audio.ts hi en   # re-record the sample calls with natural voices
+npx tsx scripts/make-audio.ts en      # re-record the English sample call with natural voices
+python demo/voice_call.py            # the Hindi sample's voices (Sarvam Bulbul v3, needs SARVAM_API_KEY; recorded once)
 ```
 
 ## Honest limits of this prototype
@@ -123,6 +124,6 @@ npx tsx scripts/make-audio.ts hi en   # re-record the sample calls with natural 
 
 ## Built with
 
-React, TypeScript, Vite, Tailwind CSS, the Web Speech API, edge-tts, `qrcode`, Vitest and Playwright. The AI layer works with any OpenAI-compatible model. Code was written with Claude Code as an AI pair-programmer.
+React, TypeScript, Vite, Tailwind CSS, the Web Speech API, edge-tts, `qrcode`, Vitest and Playwright. The Hindi sample call's two voices were recorded once with Sarvam Bulbul v3, and the demo video is built with Remotion (`demo/video`). The AI layer works with any OpenAI-compatible model. Code was written with Claude Code as an AI pair-programmer.
 
 MIT licence.

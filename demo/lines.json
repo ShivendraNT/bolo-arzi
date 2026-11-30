@@ -1,0 +1,277 @@
+[
+ {
+  "who": "bot",
+  "key": "6233fd23",
+  "text": "नमस्ते जी, मैं बोलो अर्ज़ी से बोल रही हूँ। पहले एक ज़रूरी बात: हम कभी भी OTP, PIN या पैसे नहीं माँगते। अब आराम से, अपने शब्दों में बताइए, क्या हुआ?",
+  "en": "Namaste, this is Bolo Arzi. One important thing first: we never ask for an OTP, PIN or money. Now, in your own words, tell me what happened."
+ },
+ {
+  "who": "user",
+  "key": "a257e15f",
+  "text": "दीदी, हमरा खाता से आठ हजार रुपया कट गइल। हम त निकलबे ना कइनी… रात में मैसेज आइल।"
+ },
+ {
+  "who": "bot",
+  "key": "d439abc7",
+  "text": "ओह, यह सुनकर बुरा लगा। घबराइए मत, हम मिलकर अभी अर्ज़ी बना लेंगे।",
+  "en": "Oh, I am sorry to hear that. Do not worry, we will make the letter together right now."
+ },
+ {
+  "who": "bot",
+  "key": "1863d07b",
+  "text": "सबसे ज़रूरी बात पहले: 1930 पर कॉल करके, और अपने बैंक को, तुरंत बता दीजिए। क्या आपने बैंक को बता दिया है?",
+  "en": "The most urgent thing first: call 1930 and tell your bank right away. Have you already told the bank?"
+ },
+ {
+  "who": "user",
+  "key": "6b9a46ce",
+  "text": "हाँ हाँ, बैंक में फोन कर दिहनी।"
+ },
+ {
+  "who": "bot",
+  "key": "8afbdc8b",
+  "text": "बहुत अच्छा किया। मैंने समय लिख लिया है।",
+  "en": "You did the right thing. I have noted the time."
+ },
+ {
+  "who": "bot",
+  "key": "a0050d69",
+  "text": "अब दो छोटे सवाल। क्या आपने किसी को OTP या PIN बताया, या फ़ोन पर कोई लिंक दबाया?",
+  "en": "Now two small questions. Did you tell anyone an OTP or PIN, or tap a link on your phone?"
+ },
+ {
+  "who": "user",
+  "key": "5599c411",
+  "text": "ना ना, केहू के कुछ ना बतवनी। ना ओटीपी, ना कवनो लिंक।"
+ },
+ {
+  "who": "bot",
+  "key": "4424d67d",
+  "text": "यह अच्छी बात है।",
+  "en": "That is good."
+ },
+ {
+  "who": "bot",
+  "key": "7c7774f1",
+  "text": "अर्ज़ी के लिए आपका पूरा नाम क्या है?",
+  "en": "For the letter, what is your full name?"
+ },
+ {
+  "who": "user",
+  "key": "74f08e86",
+  "text": "हमार नाम सुनीता देवी ह।"
+ },
+ {
+  "who": "bot",
+  "key": "5fbb3943",
+  "text": "सुनीता देवी जी, आपका खाता किस बैंक में है?",
+  "en": "Thank you, Sunita Devi. Which bank is your account in?"
+ },
+ {
+  "who": "user",
+  "key": "a0fb6e2f",
+  "text": "स्टेट बैंक में खाता बा।"
+ },
+ {
+  "who": "bot",
+  "key": "837fabcb",
+  "text": "अच्छा, स्टेट बैंक ऑफ़ इंडिया। किस शाखा में खाता है? बस जगह का नाम बताइए।",
+  "en": "Okay, State Bank of India. Which branch is the account in? Just say the place."
+ },
+ {
+  "who": "user",
+  "key": "92bdb0a1",
+  "text": "लक्ष्मी नगर वाली ब्रांच में।"
+ },
+ {
+  "who": "bot",
+  "key": "9f54d683",
+  "text": "अब खाता नंबर के सिर्फ़ आख़िरी चार अंक बताइए, पूरा नंबर नहीं।",
+  "en": "Now tell me only the last four digits of your account number, not the full number."
+ },
+ {
+  "who": "user",
+  "key": "4eeee901",
+  "text": "उ… पता ना, पासबुक देखत बानी।"
+ },
+ {
+  "who": "bot",
+  "key": "0e81ca32",
+  "text": "माफ़ कीजिए, ठीक से सुनाई नहीं दिया। एक बार फिर बताइए?",
+  "en": "Sorry, I could not hear that properly. Could you say it once more?"
+ },
+ {
+  "who": "user",
+  "key": "607a69eb",
+  "text": "हमार एटीएम के पिन चार पाँच छह सात बा… इहे चाहीं का?"
+ },
+ {
+  "who": "bot",
+  "key": "f0bbfc77",
+  "text": "रुकिए, रुकिए! यह नंबर किसी को मत बताइए, हमें भी नहीं। हम कभी OTP, PIN या कार्ड नंबर नहीं माँगते।",
+  "en": "Stop, stop! Do not tell this number to anyone, not even us. We never ask for an OTP, PIN or card number."
+ },
+ {
+  "who": "user",
+  "key": "6aae0d51",
+  "text": "हाँ मिल गइल… चार दो सात एक।"
+ },
+ {
+  "who": "bot",
+  "key": "47eec98b",
+  "text": "चार दो, सात एक। सही है न?",
+  "en": "four two, seven one. Is that right?"
+ },
+ {
+  "who": "user",
+  "key": "89d92254",
+  "text": "हाँ, सही बा।"
+ },
+ {
+  "who": "bot",
+  "key": "6f72bcac",
+  "text": "और पैसा किस दिन कटा था?",
+  "en": "And on which day was the money taken?"
+ },
+ {
+  "who": "user",
+  "key": "ac9d44ed",
+  "text": "आज सबेरे।"
+ },
+ {
+  "who": "bot",
+  "key": "a6335043",
+  "text": "29 नवंबर, यानी आज। सही है न?",
+  "en": "29 November, that is today. Is that right?"
+ },
+ {
+  "who": "user",
+  "key": "86d763eb",
+  "text": "हाँ।"
+ },
+ {
+  "who": "bot",
+  "key": "2c6a6c5e",
+  "text": "आठ हज़ार रुपये। सही है न?",
+  "en": "eight thousand rupees. Is that right?"
+ },
+ {
+  "who": "bot",
+  "key": "09f2f64f",
+  "text": "अर्ज़ी तैयार है। अब मैं इसे एक-एक लाइन पढ़कर सुनाती हूँ। सही हो तो 'ठीक' कहिए, कुछ गलत हो तो सही बात बता दीजिए।",
+  "en": "Your letter is ready. I will now read it to you line by line. Say \"okay\" if a line is right, or tell me the correct detail."
+ },
+ {
+  "who": "bot",
+  "key": "504d7835",
+  "text": "यह अर्ज़ी स्टेट बैंक ऑफ़ इंडिया, लक्ष्मी नगर शाखा के मैनेजर के नाम है।",
+  "en": "This letter is to the Branch Manager of स्टेट बैंक ऑफ़ इंडिया, लक्ष्मी नगर branch."
+ },
+ {
+  "who": "user",
+  "key": "a03a0286",
+  "text": "ठीक बा।"
+ },
+ {
+  "who": "bot",
+  "key": "b276c850",
+  "text": "मेरा नाम सुनीता देवी है। खाते के आख़िरी चार अंक चार दो, सात एक हैं।",
+  "en": "My name is सुनीता देवी. The last four digits of my account are four two, seven one."
+ },
+ {
+  "who": "user",
+  "key": "7bb2e738",
+  "text": "हाँ, ठीक।"
+ },
+ {
+  "who": "bot",
+  "key": "7a8cc950",
+  "text": "29 नवंबर को मेरे खाते से आठ हज़ार रुपये कटे। यह लेन-देन मैंने नहीं किया।",
+  "en": "On 29 November, eight thousand rupees were taken from my account. I did not make this transaction."
+ },
+ {
+  "who": "user",
+  "key": "8f4da3ef",
+  "text": "अरे ना, पइसा त कल रात कटल रहे, आज ना।"
+ },
+ {
+  "who": "bot",
+  "key": "65708dd3",
+  "text": "अच्छा, बदल दिया। एक बार फिर सुनिए।",
+  "en": "Okay, I have changed it. Listen once more."
+ },
+ {
+  "who": "bot",
+  "key": "3629434b",
+  "text": "28 नवंबर को मेरे खाते से आठ हज़ार रुपये कटे। यह लेन-देन मैंने नहीं किया।",
+  "en": "On 28 November, eight thousand rupees were taken from my account. I did not make this transaction."
+ },
+ {
+  "who": "user",
+  "key": "68a246d1",
+  "text": "हाँ, अब ठीक बा।"
+ },
+ {
+  "who": "bot",
+  "key": "f6b796d3",
+  "text": "मैंने किसी को OTP या PIN नहीं बताया, और कोई लिंक नहीं दबाया।",
+  "en": "I did not tell anyone an OTP or PIN, and I did not tap any link."
+ },
+ {
+  "who": "bot",
+  "key": "160d399c",
+  "text": "बैंक को इसकी सूचना पहले ही दे दी गई है। यह 29 नवंबर, सुबह 9 बजकर 12 मिनट पर दर्ज हुआ।",
+  "en": "I have already told the bank about this. That was noted on 29 November, at 9:12 am."
+ },
+ {
+  "who": "user",
+  "key": "827f991e",
+  "text": "हँ, सही बा।"
+ },
+ {
+  "who": "bot",
+  "key": "bcb5f7d5",
+  "text": "RBI के 2017 के नियम से, दस कामकाजी दिन में आठ हज़ार रुपये वापस करें, आगे के डेबिट रोकें, और लिखित पावती दें।",
+  "en": "Under the RBI rules of 2017, please return eight thousand rupees within ten working days, stop any more debits, and give me a written acknowledgement."
+ },
+ {
+  "who": "user",
+  "key": "da54afa4",
+  "text": "ठीक।"
+ },
+ {
+  "who": "bot",
+  "key": "c116363a",
+  "text": "बस, पूरी अर्ज़ी हो गई। नीचे आपके अँगूठे या साइन की जगह है। क्या मैं इसे पक्का कर दूँ?",
+  "en": "That is the whole letter. There is space at the bottom for your thumbprint or signature. Shall I make it final?"
+ },
+ {
+  "who": "user",
+  "key": "bd2d3081",
+  "text": "हाँ दीदी, पक्का कर दीं।"
+ },
+ {
+  "who": "bot",
+  "key": "a477b2d2",
+  "text": "हो गया! आपकी अर्ज़ी पक्की हो गई। प्रिंट कोड लिख लीजिए: चार सात दो, नौ एक पाँच।",
+  "en": "Done! Your letter is final. Note down the print code: 472 915."
+ },
+ {
+  "who": "bot",
+  "key": "86e195e9",
+  "text": "यह कोड किसी भी प्रिंट की दुकान या CSC पर बताइए। फिर अँगूठा या साइन लगाकर अर्ज़ी बैंक में दे दीजिए।",
+  "en": "Give this code at any print shop or CSC. Then add your thumbprint or signature and hand the letter to the bank."
+ },
+ {
+  "who": "bot",
+  "key": "89987fdf",
+  "text": "नियम के हिसाब से, बैंक को 10 दिसंबर तक पैसा लौटाना चाहिए। तीस दिन में हल न हो, तो RBI लोकपाल के पास जाइए।",
+  "en": "By the rules, the bank should return the money by 10 December. If it is not resolved in thirty days, go to the RBI Ombudsman."
+ },
+ {
+  "who": "bot",
+  "key": "003c098d",
+  "text": "पैसा वापस आने का वादा हम नहीं कर सकते, पर आपकी अर्ज़ी सही है, और समय पर है। अपना ख़याल रखिए।",
+  "en": "We cannot promise the money will come back, but your letter is correct, and on time. Take care."
+ }
+]

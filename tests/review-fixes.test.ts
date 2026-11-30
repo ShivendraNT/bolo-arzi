@@ -50,7 +50,7 @@ describe('corrections take the new value', () => {
   it('a spoken amount correction during read-back sets 9,000, not 17,000', () => {
     const m = new Machine({ now: sampleClock(), rng: sampleRng });
     m.handle({ type: 'start' });
-    for (const t of SAMPLE_SCRIPT.slice(0, 14)) m.handle({ type: 'heard', text: t });
+    for (const t of SAMPLE_SCRIPT.slice(0, 15)) m.handle({ type: 'heard', text: t });
     expect(m.letter[m.s.line].id).toBe('what');
     m.handle({ type: 'heard', text: 'आठ हजार नहीं, नौ हजार रुपये' });
     expect(m.data.amount).toBe(9000);

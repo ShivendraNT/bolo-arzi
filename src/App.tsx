@@ -356,7 +356,7 @@ function CallApp() {
   }, [inCall]);
 
   // Hide the live transcript the moment a secret is being read out; show only the last four account digits.
-  const shownInterim = view.secret(interim) ? '🔒 …' : snap.step === 'last4' ? maskAccount(interim) : interim;
+  const shownInterim = view.secret(interim, true) ? '🔒 …' : snap.step === 'last4' ? maskAccount(interim) : interim;
   const autoplay = useRef(false);
   useEffect(() => {
     // ?demo=1 starts the sample call straight away (used to record the demo video).
